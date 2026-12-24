@@ -1,0 +1,3328 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STMG Academy — Version 6.1 (Révisions 1re &amp; Tle)</title>
+<style>
+/* =========================================================
+   STMG ACADEMY V5.9 — DESIGN SYSTEM
+   Identité visuelle : Noir charbon · Bleu royal · Orange mandarine
+   ========================================================= */
+:root {
+  --charcoal: #111318;
+  --charcoal-soft: #1a1e26;
+  --charcoal-card: #222733;
+  --royal: #1d4ed8;
+  --royal-deep: #1e3a8a;
+  --royal-light: #3b82f6;
+  --royal-pale: #eff6ff;
+  --mandarin: #f97316;
+  --mandarin-hover: #ea580c;
+  --mandarin-pale: #fff7ed;
+  --ink: #0f172a;
+  --ink-soft: #334155;
+  --muted: #64748b;
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --line: #e2e8f0;
+  --success: #059669;
+  --success-bg: #ecfdf5;
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --shadow-sm: 0 2px 8px rgba(17, 19, 24, 0.04);
+  --shadow-md: 0 10px 30px rgba(17, 19, 24, 0.07);
+  --shadow-lg: 0 18px 44px rgba(17, 19, 24, 0.12);
+  --transition: all 0.2s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+
+/* ===== HEADER & NAVIGATION ===== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(17, 19, 24, 0.96);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0 4%;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: #fff;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 0.4px;
+  line-height: 1.05;
+  flex-shrink: 0;
+}
+.mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--royal), #2563eb 65%, var(--mandarin) 100%);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.45);
+}
+.brand small {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  color: var(--mandarin);
+  margin-top: 2px;
+}
+nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+nav::-webkit-scrollbar { display: none; }
+@media (max-width: 1180px) {
+  header nav {
+    -webkit-mask-image: linear-gradient(to right, #000 90%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 90%, transparent 100%);
+    padding-right: 16px;
+  }
+}
+.navlink {
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.78);
+  font-weight: 600;
+  font-size: 13px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  white-space: nowrap;
+  transition: var(--transition);
+}
+.navlink:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+.navlink.active {
+  color: #fff;
+  background: var(--royal);
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.35);
+}
+.navlink[data-page="bulletin"] {
+  border: 1px solid rgba(249, 115, 22, 0.5);
+  background: rgba(249, 115, 22, 0.16);
+  color: #fff;
+}
+.navlink[data-page="bulletin"].active {
+  background: var(--mandarin);
+  border-color: var(--mandarin);
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.35);
+}
+.navlink[data-page="atelier"] {
+  border: 1px solid rgba(59, 130, 246, 0.35);
+}
+.account-btn {
+  background: var(--mandarin);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: var(--transition);
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+}
+.account-btn:hover {
+  background: var(--mandarin-hover);
+  transform: translateY(-1px);
+}
+
+/* ===== MAIN & PAGES ===== */
+main {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 28px 4% 72px;
+}
+.page { display: none; opacity: 0; }
+.page.active {
+  display: block;
+  animation: pageIn 0.32s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== HERO / INTRO ===== */
+.intro {
+  background: linear-gradient(120deg, var(--charcoal) 0%, #172554 62%, var(--royal-deep) 100%);
+  color: #fff;
+  border-radius: var(--radius-lg);
+  padding: 32px 36px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.intro::before {
+  content: "";
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.22) 0%, transparent 70%);
+  right: -80px;
+  top: -120px;
+  pointer-events: none;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--mandarin);
+  margin-bottom: 10px;
+}
+.eyebrow::before {
+  content: "";
+  width: 18px;
+  height: 2px;
+  background: var(--mandarin);
+  border-radius: 2px;
+}
+.intro h1 {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  line-height: 1.15;
+}
+.intro p {
+  margin: 0;
+  color: rgba(226, 232, 240, 0.9);
+  max-width: 740px;
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+
+/* ===== BUTTONS & TAGS ===== */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 11px 18px;
+  background: var(--royal);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  transition: var(--transition);
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.22);
+}
+.btn-primary:hover { background: var(--royal-deep); transform: translateY(-1px); }
+.btn-accent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 11px 18px;
+  background: var(--mandarin);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  transition: var(--transition);
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.22);
+}
+.btn-accent:hover { background: var(--mandarin-hover); transform: translateY(-1px); }
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 10px 15px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 650;
+  font-size: 14px;
+  text-decoration: none;
+  transition: var(--transition);
+}
+.btn-secondary:hover { border-color: var(--royal-light); color: var(--royal); background: var(--royal-pale); }
+.tag {
+  display: inline-block;
+  background: var(--royal-pale);
+  color: var(--royal);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+.tag-orange { background: var(--mandarin-pale); color: #c2410c; }
+.tag-dark { background: var(--charcoal); color: #fff; }
+.tag-success { background: var(--success-bg); color: var(--success); }
+.muted { color: var(--muted); }
+.small { font-size: 12.5px; }
+
+/* ===== CARDS & GRIDS ===== */
+.card-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+.card-panel h2 { margin-top: 0; font-size: 20px; }
+.card-panel p, .card-panel li { color: var(--ink-soft); line-height: 1.65; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.feature-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: var(--transition);
+}
+.feature-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.feature-card h3 { margin: 10px 0 6px; font-size: 18px; }
+.feature-card p { color: var(--muted); font-size: 14px; margin: 0 0 14px; line-height: 1.55; }
+.quicklinks { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.feature-pill-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.feature-chip {
+  font-size: 12px;
+  font-weight: 650;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+}
+
+.hero-split { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 24px; align-items: center; }
+.hero-media {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.16);
+  box-shadow: 0 16px 36px rgba(0,0,0,0.28);
+  background: rgba(15,23,42,0.5);
+}
+.hero-media img { display: block; width: 100%; height: auto; object-fit: cover; }
+
+.bento-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+.bento-span-7 { grid-column: span 7; }
+.bento-span-5 { grid-column: span 5; }
+.bento-span-6 { grid-column: span 6; }
+
+/* ===== REVISION ===== */
+.layout { display: grid; grid-template-columns: 270px 1fr; gap: 20px; align-items: start; }
+.sidebar {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 90px;
+}
+.sidebar h2 { font-size: 16px; margin: 0 0 14px; }
+.year-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: #f1f5f9;
+  padding: 4px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+.year-switch button {
+  border: 0;
+  background: transparent;
+  padding: 8px 6px;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.year-switch button.selected { background: var(--charcoal); color: #fff; }
+.subject-list { display: grid; gap: 6px; }
+.subject-list button {
+  border: 1px solid transparent;
+  background: transparent;
+  text-align: left;
+  padding: 11px 12px;
+  border-radius: 11px;
+  color: var(--ink);
+  font-weight: 650;
+  font-size: 14px;
+}
+.subject-list button:hover { background: var(--royal-pale); color: var(--royal); }
+.subject-list button.active { background: var(--royal-pale); color: var(--royal); border-color: rgba(29, 78, 216, 0.2); }
+.subject-list small { display: block; color: var(--muted); font-weight: 500; font-size: 12px; margin-top: 2px; }
+
+.filter-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.filter-pill {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink-soft);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 650;
+}
+.filter-pill.active { background: var(--charcoal); color: #fff; border-color: var(--charcoal); }
+.search-bar { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+.search-bar input {
+  flex: 1;
+  min-width: 200px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #f8fafc;
+}
+.chapters-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.chapter-card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: var(--transition);
+}
+.chapter-card:hover { transform: translateY(-3px); border-color: var(--royal-light); box-shadow: var(--shadow-md); }
+.chapter-card.is-done { border-color: rgba(5, 150, 105, 0.35); background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 42%); }
+.chapter-card h3 { margin: 10px 0 6px; font-size: 16px; }
+.chapter-card p { font-size: 13.5px; color: var(--muted); margin: 0 0 14px; }
+.chapter-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.progress-row { display: flex; align-items: center; gap: 12px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.progress-bar { flex: 1; height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+.progress-bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--royal), var(--mandarin)); transition: width 0.35s ease; }
+
+.lesson { display: none; }
+.lesson.active { display: block; animation: pageIn 0.28s ease both; }
+.back-btn { border: 0; background: none; color: var(--royal); font-weight: 700; font-size: 14px; padding: 0; margin-bottom: 14px; }
+.definition { background: var(--royal-pale); border-left: 4px solid var(--royal); padding: 14px 16px; border-radius: 0 10px 10px 0; margin: 16px 0; }
+.quiz-box { background: #f8fafc; border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-top: 22px; }
+.question-text { font-weight: 700; font-size: 15.5px; margin: 0 0 12px; }
+.answers-list { display: grid; gap: 8px; margin-bottom: 14px; }
+.answers-list label { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border: 1px solid var(--line); background: #fff; border-radius: 10px; cursor: pointer; }
+.feedback { margin-top: 12px; font-weight: 700; font-size: 14px; }
+.feedback.correct { color: var(--success); }
+.feedback.wrong { color: var(--danger); }
+.written-task { border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin: 12px 0; background: #fff; }
+.written-task textarea { width: 100%; min-height: 95px; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; margin: 8px 0 10px; resize: vertical; }
+.solution-box { display: none; background: var(--mandarin-pale); border-left: 4px solid var(--mandarin); padding: 14px 16px; border-radius: 0 10px 10px 0; margin-top: 10px; }
+.solution-box.show { display: block; }
+
+/* ===== ORIENTATION & TABLES ===== */
+.orientation-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+.orientation-table th, .orientation-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+.orientation-table th { background: var(--charcoal); color: #fff; font-weight: 700; }
+.orientation-table tr:hover td { background: var(--royal-pale); }
+.timeline-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.timeline-step { border: 1px solid var(--line); border-top: 4px solid var(--royal); border-radius: 12px; padding: 16px; background: #fbfdff; }
+.timeline-step:nth-child(2n) { border-top-color: var(--mandarin); }
+.timeline-step small { font-weight: 800; color: var(--royal); text-transform: uppercase; letter-spacing: 0.5px; }
+.timeline-step h3 { margin: 6px 0; font-size: 16px; }
+.template-box { background: #0f172a; color: #e2e8f0; border-radius: 14px; padding: 18px; font-size: 13.5px; line-height: 1.65; }
+.template-box strong { color: #fb923c; }
+
+/* ===== ANALYSEUR DE BULLETIN ===== */
+.bulletin-mode-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+.bulletin-mode-btn {
+  border: 1px solid var(--line);
+  background: #f8fafc;
+  color: var(--ink);
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-weight: 750;
+  font-size: 14px;
+  transition: var(--transition);
+}
+.bulletin-mode-btn.active {
+  background: var(--charcoal);
+  color: #fff;
+  border-color: var(--charcoal);
+  box-shadow: var(--shadow-sm);
+}
+.bulletin-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: start; }
+.grade-row {
+  display: grid;
+  grid-template-columns: 1.5fr 95px 78px 72px;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #fbfdff;
+  margin-bottom: 8px;
+}
+.grade-row input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  text-align: center;
+  font-weight: 700;
+}
+.grade-row .coef-pill {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 750;
+  background: var(--royal-pale);
+  color: var(--royal);
+  padding: 5px 8px;
+  border-radius: 999px;
+}
+.grade-row .status-dot { font-size: 12px; font-weight: 700; text-align: right; }
+.kpi-box {
+  background: linear-gradient(135deg, var(--charcoal) 0%, #172554 100%);
+  color: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 14px;
+}
+.kpi-big { font-size: 38px; font-weight: 900; line-height: 1.1; color: var(--mandarin); }
+.bar-chart { position: relative; display: grid; gap: 9px; margin-top: 12px; }
+.bar-row { display: grid; grid-template-columns: 130px 1fr 48px; gap: 10px; align-items: center; font-size: 12.5px; }
+.bar-track { position: relative; height: 14px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+.bar-marker-10 { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: rgba(15, 23, 42, 0.45); pointer-events: none; }
+.bar-marker-14 { position: absolute; left: 70%; top: 0; bottom: 0; width: 2px; border-left: 2px dashed rgba(5, 150, 105, 0.75); pointer-events: none; }
+.gauge-row { margin-bottom: 12px; }
+.gauge-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+.gauge-track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+.gauge-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--royal), var(--mandarin)); }
+
+/* ===== STATS, EXAMS, ATELIER, GRAND ORAL, ACCOUNT ===== */
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 18px; }
+.stat-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 20px; border-top: 3px solid var(--royal); }
+.stat-card:nth-child(2n) { border-top-color: var(--mandarin); }
+.stat-card strong { display: block; font-size: 30px; margin-top: 6px; font-weight: 800; }
+.mock-question { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.mock-question label { display: flex; align-items: center; gap: 8px; padding: 9px 12px; margin: 6px 0; background: #f8fafc; border: 1px solid var(--line); border-radius: 9px; cursor: pointer; }
+#mockClock { font-variant-numeric: tabular-nums; background: var(--charcoal); color: var(--mandarin); padding: 8px 14px; border-radius: 10px; font-weight: 800; font-size: 16px; }
+.history-row { padding: 11px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.profile-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 18px 0; }
+.profile-form label { display: flex; flex-direction: column; gap: 6px; font-weight: 650; font-size: 13.5px; }
+.profile-form input, .profile-form select { padding: 11px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+details { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 8px 0; background: #fafcff; }
+summary { cursor: pointer; font-weight: 700; }
+details ul { margin: 8px 0 4px; padding-left: 18px; }
+
+.atelier-stepper { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 16px 0 20px; }
+.atelier-step-btn { border: 1px solid var(--line); background: #f8fafc; border-radius: 12px; padding: 12px 14px; text-align: left; }
+.atelier-step-btn.active { background: var(--charcoal); border-color: var(--charcoal); color: #fff; }
+.atelier-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 14px 0 18px; }
+.atelier-metric { background: #f8fafc; border: 1px solid var(--line); border-left: 4px solid var(--royal); border-radius: 12px; padding: 14px; }
+.atelier-synth-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13.5px; }
+.atelier-synth-table th, .atelier-synth-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; }
+.atelier-synth-table th { background: var(--royal-pale); color: var(--royal-deep); }
+
+.go-timer-box { background: var(--charcoal); color: #fff; border-radius: var(--radius-md); padding: 20px; text-align: center; }
+.go-clock { font-size: clamp(36px, 6vw, 52px); font-weight: 850; font-variant-numeric: tabular-nums; color: var(--mandarin); margin: 8px 0; }
+.go-clock.warning { color: #ef4444; }
+.go-phase-tabs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px; }
+
+/* ===== CALCULATRICE FLOTTANTE ===== */
+.calc-fab { position: fixed; right: 22px; bottom: 22px; z-index: 60; width: 54px; height: 54px; border-radius: 50%; border: 0; background: var(--charcoal); color: #fff; font-size: 22px; box-shadow: var(--shadow-lg); }
+.calc-fab:hover { background: var(--mandarin); }
+.calc-widget { position: fixed; right: 22px; bottom: 86px; z-index: 60; width: 280px; background: var(--charcoal); border: 1px solid rgba(255,255,255,0.12); border-radius: 18px; padding: 14px; box-shadow: var(--shadow-lg); display: none; }
+.calc-widget.open { display: block; animation: pageIn 0.2s ease both; }
+.calc-display { width: 100%; background: #0b0d12; color: #fff; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 12px; font-size: 22px; text-align: right; margin-bottom: 10px; }
+.calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.calc-grid button { border: 0; border-radius: 10px; padding: 11px 0; font-weight: 700; background: var(--charcoal-card); color: #fff; }
+.calc-grid button.op { background: var(--royal); }
+.calc-grid button.eq { background: var(--mandarin); grid-column: span 2; }
+.calc-grid button.clr { background: #dc2626; }
+
+/* ===== BURGER & RESPONSIVE ===== */
+.burger-btn { display: none; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.08); color: #fff; border-radius: 10px; padding: 8px 11px; font-size: 16px; }
+@media (max-width: 980px) {
+  .bulletin-grid, .layout, .hero-split, .grid-2, .grid-3, .grid-4, .timeline-grid { grid-template-columns: 1fr; }
+  .bento-span-7, .bento-span-5, .bento-span-6 { grid-column: span 12; }
+  .sidebar { position: static; }
+  .chapters-grid { grid-template-columns: 1fr; }
+  .atelier-stepper, .atelier-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .burger-btn { display: inline-flex; }
+  header { height: auto; flex-wrap: wrap; padding: 12px 4%; }
+  header nav { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 4px; padding-top: 8px; }
+  header nav.open { display: flex; }
+  .grade-row { grid-template-columns: 1fr 82px 66px; }
+  .grade-row .status-dot { grid-column: 1 / -1; text-align: left; }
+}
+@media print {
+  header, footer, .sidebar, .burger-btn, .back-btn, .quicklinks, .filter-pills, .search-bar, .btn-primary, .btn-accent, .btn-secondary, .calc-fab, .calc-widget, .bulletin-mode-bar { display: none !important; }
+  body { background: #fff; }
+  main { max-width: 100%; padding: 0; }
+  .card-panel, .intro { box-shadow: none; border: 1px solid #cbd5e1; }
+}
+
+footer { background: var(--charcoal); color: rgba(255, 255, 255, 0.72); padding: 24px 4%; text-align: center; font-size: 13px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+footer strong { color: #fff; }
+
+/* ===== SUBLIMATION WEB / PUBLICATION ===== */
+.publish-ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(249, 115, 22, 0.14);
+  border: 1px solid rgba(249, 115, 22, 0.45);
+  color: #fdba74;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  margin-bottom: 10px;
+}
+.chapter-card {
+  position: relative;
+  overflow: hidden;
+}
+.chapter-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--royal), var(--mandarin));
+  opacity: 0;
+  transition: var(--transition);
+}
+.chapter-card:hover::before { opacity: 1; }
+
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="#page-home">
+    <div class="mark">🎓</div>
+    <div>STMG ACADEMY<small>PREMIÈRE &amp; TERMINALE</small></div>
+  </a>
+  <button class="burger-btn" type="button" aria-label="Menu" aria-expanded="false" onclick="toggleMobileNav()">☰</button>
+  <nav aria-label="Navigation principale">
+    <a class="navlink" data-page="home" href="#page-home">Accueil</a>
+    <a class="navlink" data-page="revision" href="#page-revision">Révisions</a>
+    <a class="navlink active" data-page="bulletin" href="#page-bulletin">Analyseur bulletin</a>
+    <a class="navlink" data-page="orientation" href="#page-orientation">Orientation</a>
+    <a class="navlink" data-page="bac" href="#page-bac">Sujets bac</a>
+    <a class="navlink" data-page="atelier" href="#page-atelier">Atelier 4D</a>
+    <a class="navlink" data-page="grandoral" href="#page-grandoral">Grand Oral</a>
+    <a class="navlink" data-page="programme" href="#page-programme">Programme</a>
+    <a class="navlink" data-page="exams" href="#page-exams">Examens blancs</a>
+    <a class="navlink" data-page="dashboard" href="#page-dashboard">Tableau de bord</a>
+  </nav>
+  <a class="account-btn" href="#page-account">Mon espace</a>
+</header>
+
+<main>
+  <!-- ACCUEIL -->
+  <section class="page" id="page-home">
+    <div class="intro">
+      <div class="hero-split">
+        <div>
+          <div class="eyebrow">Plateforme pédagogique STMG · Version 6.1</div>
+          <h1>Réviser avec méthode. Analyser son bulletin. Viser haut.</h1>
+          <p>Cours structurés, QCM corrigés, analyseur de bulletin Première &amp; Terminale (GF, Mercatique, RHC), guide Parcoursup &amp; PFM, Atelier 4D et examens blancs.</p>
+          <div class="quicklinks" style="margin-top:22px">
+            <a class="btn-accent" href="#page-bulletin">Analyser mon bulletin →</a>
+            <a class="btn-primary" href="#page-revision" style="background:rgba(255,255,255,0.12);box-shadow:none;border:1px solid rgba(255,255,255,0.2)">Commencer mes révisions</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgMzYwIj4KICA8cmVjdCB3aWR0aD0iNjQwIiBoZWlnaHQ9IjM2MCIgcng9IjI0IiBmaWxsPSIjMTExMzE4Ii8+CiAgPGNpcmNsZSBjeD0iNTMwIiBjeT0iNzAiIHI9IjExMCIgZmlsbD0iI2Y5NzMxNiIgb3BhY2l0eT0iMC4yIi8+CiAgPHJlY3QgeD0iNjQiIHk9IjY0IiB3aWR0aD0iMjMwIiBoZWlnaHQ9IjIzMiIgcng9IjE4IiBmaWxsPSIjMWQ0ZWQ4IiBvcGFjaXR5PSIwLjY1Ii8+CiAgPHJlY3QgeD0iMzMwIiB5PSI5MCIgd2lkdGg9IjI0NiIgaGVpZ2h0PSIxODAiIHJ4PSIxOCIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC4xNCIvPgogIDx0ZXh0IHg9IjEwMiIgeT0iMTcwIiBmaWxsPSIjZmZmIiBmb250LWZhbWlseT0iSW50ZXIsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjgwMCI+U1RNRzwvdGV4dD4KICA8dGV4dCB4PSIzNjIiIHk9IjE4NiIgZmlsbD0iI2ZiOTIzYyIgZm9udC1mYW1pbHk9IkludGVyLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI4MDAiPkJVTExFVElOICYgT1JJRU5UQVRJT048L3RleHQ+Cjwvc3ZnPg==" alt="STMG Academy multi-écrans">
+        </div>
+      </div>
+    </div>
+    <div class="bento-grid">
+      <div class="feature-card bento-span-7">
+        <div>
+          <span class="tag tag-orange">NOUVEAU · REMPLACE L’ASSISTANT IA</span>
+          <h3>Analyseur de bulletin STMG (Première &amp; Terminale)</h3>
+          <p>Saisis tes moyennes de Première (Maths, Français, SDGN, Management, Droit &amp; Économie) ou de Terminale (avec rappel du bulletin de Première + notes de Maths, Philo, MSGN, Droit &amp; Éco, et spécialité GF, Mercatique ou RHC).</p>
+          <div class="feature-pill-row">
+            <span class="feature-chip">Moyenne pondérée</span>
+            <span class="feature-chip">Graphique CSS</span>
+            <span class="feature-chip">Reco spécialité &amp; Parcoursup</span>
+          </div>
+        </div>
+        <div class="quicklinks"><a class="btn-accent" href="#page-bulletin">Ouvrir l’analyseur →</a></div>
+      </div>
+      <div class="feature-card bento-span-5">
+        <div>
+          <span class="tag">ORIENTATION ENRICHIE</span>
+          <h3>Spécialités, Parcoursup &amp; PFM</h3>
+          <p>Guide complet des 3 spécialités de Terminale, rétroplanning Parcoursup, modèle de Projet de Formation Motivé et débouchés élargis.</p>
+        </div>
+        <div class="quicklinks"><a class="btn-secondary" href="#page-orientation">Voir l’orientation</a></div>
+      </div>
+      <div class="feature-card bento-span-6">
+        <div>
+          <span class="tag">MÉTHODE</span>
+          <h3>Cours, QCM &amp; Atelier Compta</h3>
+          <p>Chapitres Première &amp; Terminale avec filtres rapides, exercices rédigés sauvegardés et calculatrice flottante.</p>
+        </div>
+        <div class="quicklinks"><a class="btn-primary" href="#page-revision">Ouvrir les révisions</a></div>
+      </div>
+      <div class="feature-card bento-span-6">
+        <div>
+          <span class="tag tag-dark">ENTRAÎNEMENT</span>
+          <h3>Examens blancs, Atelier 4D &amp; Grand Oral</h3>
+          <p>Sujets chronométrés, cas transversal en 4 dimensions et minuteur officiel pour le Grand Oral.</p>
+        </div>
+        <div class="quicklinks"><a class="btn-secondary" href="#page-exams">Examens blancs</a><a class="btn-secondary" href="#page-grandoral">Grand Oral</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANALYSEUR DE BULLETIN (REMPLACE L'ASSISTANT IA) -->
+  <section class="page active" id="page-bulletin">
+    <div class="intro">
+      <div class="eyebrow">Pilotage scolaire · Remplace l’Assistant IA</div>
+      <h1>Analyseur de bulletin STMG</h1>
+      <p>Calcule ta moyenne pondérée estimée, visualise tes points forts et axes de progression, et obtiens des repères d’orientation (spécialité ou vœux Parcoursup).</p>
+    </div>
+
+    <div class="card-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+        <div class="bulletin-mode-bar" style="margin-bottom:0" role="tablist" aria-label="Niveau du bulletin">
+          <button type="button" class="bulletin-mode-btn active" id="btnModePrem" onclick="setBulletinMode('premiere')">Première STMG</button>
+          <button type="button" class="bulletin-mode-btn" id="btnModeTerm" onclick="setBulletinMode('terminale')">Terminale STMG</button>
+        </div>
+        <div class="quicklinks" style="margin-top:0">
+          <button type="button" class="btn-secondary" onclick="fillDemoBulletin()">Exemple type</button>
+          <button type="button" class="btn-secondary" onclick="window.print()">🖨 Imprimer</button>
+          <button type="button" class="btn-secondary" onclick="resetBulletin()" style="color:var(--danger);border-color:rgba(220,38,38,0.25)">Réinitialiser</button>
+        </div>
+      </div>
+
+      <div class="bulletin-grid">
+        <div>
+          <!-- FORMULAIRE PREMIÈRE -->
+          <div id="bulletinPremForm">
+            <h2 style="margin-bottom:6px">Bulletin de Première STMG</h2>
+            <p class="muted small" style="margin-top:0">Saisis tes moyennes sur 20 (coefficients indicatifs de pilotage).</p>
+            <div id="premRows"></div>
+          </div>
+
+          <!-- FORMULAIRE TERMINALE -->
+          <div id="bulletinTermForm" style="display:none">
+            <div class="definition" style="margin-top:0">
+              <strong>Rappel du dossier de Première &amp; épreuve anticipée de Maths :</strong> renseigne ta moyenne globale de Première et ta note obtenue en mathématiques en Première pour contextualiser ton dossier Parcoursup.
+              <div class="grid-2" style="margin-top:10px">
+                <label class="small" style="font-weight:700">Moyenne générale de Première (/20)
+                  <input type="number" id="termPremAvg" min="0" max="20" step="0.1" placeholder="Ex. : 13.2" oninput="renderBulletinAnalysis()" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;margin-top:4px;background:#fff">
+                </label>
+                <label class="small" style="font-weight:700">Note Maths en Première (/20)
+                  <input type="number" id="termPremMath" min="0" max="20" step="0.1" placeholder="Ex. : 12.5" oninput="renderBulletinAnalysis()" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;margin-top:4px;background:#fff">
+                </label>
+              </div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 8px">
+              <h2 style="margin:0">Bulletin de Terminale STMG</h2>
+              <label class="small" style="font-weight:700">Spécialité :
+                <select id="termSpecSelect" onchange="setTermSpecialty(this.value)" style="padding:7px 11px;border:1px solid var(--line);border-radius:9px;background:#fff;margin-left:6px">
+                  <option value="GF">Gestion-Finance (GF)</option>
+                  <option value="Mercatique">Mercatique</option>
+                  <option value="RHC">Ressources Humaines &amp; Communication (RHC)</option>
+                </select>
+              </label>
+            </div>
+            <div id="termRows"></div>
+          </div>
+        </div>
+
+        <!-- SYNTHÈSE & VISUALISATION -->
+        <div>
+          <div class="kpi-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+              <span class="small" style="color:rgba(255,255,255,0.78);font-weight:700">MOYENNE PONDÉRÉE ESTIMÉE</span>
+              <span class="tag tag-orange" id="bulletinMention">—</span>
+            </div>
+            <div class="kpi-big" id="bulletinAvg">— / 20</div>
+            <div class="small" id="bulletinSubInfo" style="color:rgba(255,255,255,0.82);margin-top:4px">Renseigne au moins une note pour lancer l’analyse.</div>
+          </div>
+
+          <div class="card-panel" style="padding:18px;margin-bottom:14px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <h3 style="margin:0;font-size:16px">Profil visuel par matière</h3>
+              <span class="muted small">| 10/20 &nbsp; ¦ 14/20</span>
+            </div>
+            <div class="bar-chart" id="bulletinChart"></div>
+          </div>
+
+          <div class="card-panel" style="padding:18px;margin-bottom:14px">
+            <h3 style="margin:0 0 8px;font-size:16px">Points forts &amp; axes de progression</h3>
+            <div id="bulletinStrengths"></div>
+          </div>
+
+          <div class="card-panel" style="padding:18px">
+            <h3 style="margin:0 0 8px;font-size:16px" id="bulletinRecoTitle">Repères d’orientation</h3>
+            <div id="bulletinReco"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RÉVISIONS -->
+  <section class="page" id="page-revision">
+    <div class="intro">
+      <div class="publish-ribbon">✨ Édition complète · Vidéo 1 min 34 intégrée</div>
+      <h1>Maîtriser son programme STMG</h1>
+      <p>Choisis ton niveau, filtre par matière ou mot-clé, valide les quiz et entraîne-toi sur les exercices rédigés avec corrigé expliqué.</p>
+    </div>
+    <div class="card-panel" style="margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div>
+        <span class="tag tag-orange">DISTINCTION PAR NIVEAU</span>
+        <strong>Première STMG</strong> : Management (16 chap.), Économie (9 chap.), Droit (4 chap.), SDGN (9 chap.) · <strong>Terminale STMG</strong> : MSGN, Mercatique, Gestion-Finance, RHC, Économie, Droit.
+      </div>
+      <div class="quicklinks" style="margin-top:0">
+        <button type="button" class="btn-primary" style="padding:7px 13px;font-size:12.5px" onclick="setYear('Première')">Première</button>
+        <button type="button" class="btn-accent" style="padding:7px 13px;font-size:12.5px" onclick="setYear('Terminale')">Terminale</button>
+      </div>
+    </div>
+    <div class="layout">
+      <aside class="sidebar">
+        <h2>Programme</h2>
+        <div class="year-switch">
+          <button class="selected" id="prem" onclick="setYear('Première')">Première</button>
+          <button id="term" onclick="setYear('Terminale')">Terminale</button>
+        </div>
+        <div class="subject-list" id="subjectList"></div>
+      </aside>
+      <section class="card-panel" style="min-height:460px">
+        <div id="chapterView">
+          <div>
+            <span class="tag" id="levelTag">PREMIÈRE STMG</span>
+            <h2 id="subjectTitle" style="margin:8px 0 4px">Management</h2>
+            <div class="muted small" id="subText">Sélectionne un chapitre pour commencer.</div>
+          </div>
+          <div class="filter-pills" style="margin-top:12px">
+            <button class="filter-pill active" type="button" onclick="setChapterFilter('all', this)">Tous</button>
+            <button class="filter-pill" type="button" onclick="setChapterFilter('todo', this)">À valider</button>
+            <button class="filter-pill" type="button" onclick="setChapterFilter('done', this)">Validés</button>
+            <button class="filter-pill" type="button" onclick="setChapterFilter('compta', this)">Comptabilité</button>
+          </div>
+          <div class="search-bar">
+            <input id="chapterSearch" type="search" placeholder="Rechercher un chapitre (ex. : TVA, SWOT, dérivée…)" oninput="renderChapters()">
+          </div>
+          <div class="chapters-grid" id="chapters"></div>
+          <div class="progress-row">
+            <strong style="font-size:13px">Progression</strong>
+            <div class="progress-bar"><span id="progressBar"></span></div>
+            <small id="progressText" class="muted">0 chapitre validé</small>
+          </div>
+        </div>
+        <div class="lesson" id="lessonView">
+          <button class="back-btn" onclick="backToChapters()">← Retour aux chapitres</button>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <span class="tag" id="lessonSubject"></span>
+            <span class="tag tag-orange" id="exerciseTime">⏱ 00:00</span>
+            <button class="btn-secondary" type="button" onclick="window.print()" style="padding:5px 11px;font-size:12.5px">🖨 Imprimer</button>
+          </div>
+          <h2 id="lessonTitle"></h2>
+          <div id="lessonContent"></div>
+          <div class="quiz-box">
+            <h3 style="margin:0 0 10px">Vérification des connaissances (QCM)</h3>
+            <div id="quiz"></div>
+            <button class="btn-primary" id="checkBtn" onclick="checkAnswer()">Vérifier ma réponse</button>
+            <div id="feedback" class="feedback" aria-live="polite"></div>
+          </div>
+          <div class="quiz-box">
+            <h3 style="margin:0 0 6px">Exercices rédigés &amp; applications</h3>
+            <div id="writtenExercises"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ORIENTATION ENRICHIE -->
+  <section class="page" id="page-orientation">
+    <div class="intro">
+      <div class="eyebrow">Construire son avenir · Guide enrichi v5.9</div>
+      <h1>Orientation post-bac STMG</h1>
+      <p>Spécialités de Terminale, comparatif des filières post-bac, rétroplanning Parcoursup, méthode du Projet de Formation Motivé (PFM) et lien direct avec ton bulletin.</p>
+      <div class="quicklinks" style="margin-top:18px">
+        <a class="btn-accent" href="#page-bulletin">Comparer avec mon bulletin →</a>
+      </div>
+    </div>
+
+    <div class="card-panel" style="margin-bottom:18px">
+      <span class="tag tag-orange">CHOIX DE TERMINALE</span>
+      <h2 style="margin:8px 0 6px">Les 3 spécialités de Terminale STMG</h2>
+      <div class="grid-3">
+        <article class="feature-card">
+          <div>
+            <span class="tag">GF</span>
+            <h3>Gestion-Finance</h3>
+            <p>Comptabilité, analyse financière (FRNG, BFR, TN), coûts, fiscalité et contrôle de gestion. Idéal pour BUT GEA, DCG, prépa ECT et expertise comptable.</p>
+          </div>
+        </article>
+        <article class="feature-card">
+          <div>
+            <span class="tag tag-orange">MERCATIQUE</span>
+            <h3>Mercatique</h3>
+            <p>Étude de marché, ciblage, politique de prix, distribution omnicanale et communication. Idéal pour BUT TC, BTS MCO/NDRC, commerce et marketing.</p>
+          </div>
+        </article>
+        <article class="feature-card">
+          <div>
+            <span class="tag tag-dark">RHC</span>
+            <h3>Ressources Humaines &amp; Communication</h3>
+            <p>Recrutement, compétences, motivation, dialogue social et communication interne/externe. Idéal pour BUT GEA parcours RH, licences, écoles de com’.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="card-panel" style="margin-bottom:18px">
+      <h2>Comparatif élargi des filières post-bac</h2>
+      <table class="orientation-table">
+        <thead>
+          <tr>
+            <th>Filière</th>
+            <th>Durée &amp; Rythme</th>
+            <th>Profil / Matières clés</th>
+            <th>Débouchés types</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>CPGE ECT</strong><br><span class="tag tag-orange">Sélective</span></td>
+            <td>2 ans · Intensif</td>
+            <td>Maths, Éco-Droit, Management, Culture générale, LV1/LV2.</td>
+            <td>Grandes écoles de commerce (BCE / Ecricome), finance, audit, conseil.</td>
+          </tr>
+          <tr>
+            <td><strong>BUT GEA</strong><br><span class="tag">3 ans · Pro</span></td>
+            <td>3 ans · Encadré (TD/TP + stages)</td>
+            <td>Gestion, compta, finance, RH, marketing, droit.</td>
+            <td>Insertion bac+3, masters, IAE, admissions parallèles écoles.</td>
+          </tr>
+          <tr>
+            <td><strong>DCG</strong><br><span class="tag tag-dark">Expertise</span></td>
+            <td>3 ans · Exigeant</td>
+            <td>Comptabilité approfondie, finance, fiscalité, droit des sociétés.</td>
+            <td>Cabinet comptable, DSCG, contrôle de gestion, finance d’entreprise.</td>
+          </tr>
+          <tr>
+            <td><strong>BTS MCO / NDRC / CI</strong></td>
+            <td>2 ans · Opérationnel</td>
+            <td>Relation client, négociation, logistique, langues (CI).</td>
+            <td>Commerce, import-export, poursuite en BUT, licence pro ou bachelor.</td>
+          </tr>
+          <tr>
+            <td><strong>Licences Éco-Gestion / Droit</strong></td>
+            <td>3 ans · Autonomie</td>
+            <td>Analyse économique, statistiques, droit, dissertation.</td>
+            <td>Masters universitaires, IAE, concours fonction publique.</td>
+          </tr>
+          <tr>
+            <td><strong>Bachelors / Écoles spécialisées</strong></td>
+            <td>3 ans · Variable</td>
+            <td>Projets, stages, spécialisation sectorielle (vérifier reconnaissance).</td>
+            <td>Marketing digital, événementiel, gestion de projet.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card-panel" style="margin-bottom:18px">
+      <span class="tag">MÉTHODE PARCOURSUP</span>
+      <h2 style="margin:8px 0 6px">Rétroplanning en 4 étapes</h2>
+      <div class="timeline-grid">
+        <div class="timeline-step">
+          <small>Étape 1 · Déc. – Janv.</small>
+          <h3>Explorer</h3>
+          <p class="small">Identifier 10 à 15 formations cohérentes (sécurisées, réalistes, ambitieuses) et vérifier les attendus.</p>
+        </div>
+        <div class="timeline-step">
+          <small>Étape 2 · Janv. – Mars</small>
+          <h3>Formuler</h3>
+          <p class="small">Saisir les vœux et sous-vœux, soigner la rubrique « Activités et centres d’intérêt ».</p>
+        </div>
+        <div class="timeline-step">
+          <small>Étape 3 · Mars – Avril</small>
+          <h3>Finaliser</h3>
+          <p class="small">Confirmer les vœux et rédiger un Projet de Formation Motivé (PFM) personnalisé par formation.</p>
+        </div>
+        <div class="timeline-step">
+          <small>Étape 4 · Juin – Juil.</small>
+          <h3>Décider</h3>
+          <p class="small">Répondre aux propositions d’admission dans les délais et préparer le Grand Oral du bac.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card-panel">
+        <span class="tag tag-orange">RÉDACTION PFM</span>
+        <h3 style="margin:10px 0 8px">Trame type de Projet de Formation Motivé</h3>
+        <div class="template-box">
+          <p style="margin:0 0 8px"><strong>1. Accroche &amp; cohérence :</strong> « Actuellement en Terminale STMG spécialité [GF / Mercatique / RHC], mon intérêt pour [domaine] s’est confirmé lors de… »</p>
+          <p style="margin:0 0 8px"><strong>2. Atouts du bulletin :</strong> « Mes résultats en [matière] et ma rigueur en [projet/stage] m’ont permis de développer… »</p>
+          <p style="margin:0 0 8px"><strong>3. Pourquoi cette formation :</strong> « Le programme de [BUT / BTS / CPGE / Licence] répond à mon objectif grâce à [modules, alternance, stages]. »</p>
+          <p style="margin:0"><strong>4. Projection :</strong> « À terme, je souhaite évoluer vers [métier/secteur] tout en restant ouvert aux poursuites d’études. »</p>
+        </div>
+      </div>
+      <div class="card-panel">
+        <span class="tag">CONSEILS DE JURY</span>
+        <h3 style="margin:10px 0 8px">Ce qui fait la différence sur le dossier</h3>
+        <ul>
+          <li><strong>Régularité :</strong> une progression entre Première et Terminale rassure autant qu’un niveau élevé.</li>
+          <li><strong>Preuves concrètes :</strong> job d’été, engagement associatif, atelier compta ou Grand Oral bien préparé.</li>
+          <li><strong>Équilibre de liste :</strong> croiser filières courtes/encadrées (BTS, BUT) et voies longues (ECT, licences).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUJETS BAC -->
+  <section class="page" id="page-bac">
+    <div class="intro">
+      <div class="eyebrow">S’entraîner en conditions d’examen</div>
+      <h1>Sujets type bac &amp; annales</h1>
+      <p>Ressources officielles et cas pratique guidé type MSGN.</p>
+    </div>
+    <div class="card-panel">
+      <div class="grid-2">
+        <article class="feature-card">
+          <div>
+            <span class="tag">SOURCE OFFICIELLE</span>
+            <h3>Annales du bac technologique</h3>
+            <p>Programmes officiels et ressources Éduscol pour la série STMG.</p>
+          </div>
+          <a class="btn-primary" href="https://eduscol.education.gouv.fr/5862/programmes-et-ressources-en-serie-stmg" target="_blank" rel="noopener">Consulter Éduscol ↗</a>
+        </article>
+        <article class="feature-card">
+          <div>
+            <span class="tag tag-orange">PASSERELLE GRAND ORAL</span>
+            <h3>Atelier 4D transversal</h3>
+            <p>Croise Économie, Investissement, Fiscalité &amp; Droit sur 3 scénarios.</p>
+          </div>
+          <a class="btn-secondary" href="#page-atelier">Lancer l’Atelier 4D →</a>
+        </article>
+      </div>
+      <div class="quiz-box" style="margin-top:20px">
+        <span class="tag tag-dark">CAS ORIGINAL · MSGN</span>
+        <h3 style="margin:10px 0 8px">Atelier Local</h3>
+        <p>L’entreprise « Atelier Local » fabrique des sacs recyclés et veut développer la vente en ligne malgré la hausse des matières premières.</p>
+        <button class="btn-secondary" onclick="document.getElementById('bac-sol').classList.toggle('show')">Afficher les pistes de correction</button>
+        <div class="solution-box" id="bac-sol">
+          <strong>Environnement :</strong> hausse des coûts matières et concurrence. <strong>Interne :</strong> différenciation recyclée vs notoriété web à bâtir. <strong>Décision :</strong> lancement progressif (précommandes) pour maîtriser le BFR.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ATELIER 4D -->
+  <section class="page" id="page-atelier">
+    <div class="intro">
+      <div class="eyebrow">Cas croisé STMG</div>
+      <h1>Atelier 4D : Activité, Investissement, Fiscalité &amp; Droit</h1>
+      <p>Relie les 4 dimensions d’une décision sur 3 scénarios concrets.</p>
+    </div>
+    <div class="card-panel">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+        <div>
+          <h2 id="atelierTitle" style="margin:0 0 4px">Achat d’un utilitaire</h2>
+          <p class="muted small" id="atelierContext" style="margin:0"></p>
+        </div>
+        <div class="filter-pills" id="atelierScenarios"></div>
+      </div>
+      <div class="atelier-metrics" id="atelierMetrics"></div>
+      <div class="atelier-stepper">
+        <button class="atelier-step-btn active" type="button" onclick="setAtelierStep(0)"><strong>1. Activité &amp; Éco</strong></button>
+        <button class="atelier-step-btn" type="button" onclick="setAtelierStep(1)"><strong>2. Investissement</strong></button>
+        <button class="atelier-step-btn" type="button" onclick="setAtelierStep(2)"><strong>3. Fiscalité</strong></button>
+        <button class="atelier-step-btn" type="button" onclick="setAtelierStep(3)"><strong>4. Droit &amp; Cadre</strong></button>
+      </div>
+      <div id="atelierStepPanel" class="quiz-box" style="margin-top:0"></div>
+      <div id="atelierSynthesis" style="margin-top:16px"></div>
+    </div>
+  </section>
+
+  <!-- GRAND ORAL -->
+  <section class="page" id="page-grandoral">
+    <div class="intro">
+      <div class="eyebrow">Épreuve finale · Bac STMG</div>
+      <h1>Simulateur Grand Oral</h1>
+      <p>Minuteur officiel (20 min préparation, 10 min exposé, 10 min échange) et grille d’auto-évaluation.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card-panel">
+        <div class="go-phase-tabs">
+          <button class="filter-pill active" type="button" onclick="setGoPhase(20, 'Préparation (20 min)', this)">Préparation · 20 min</button>
+          <button class="filter-pill" type="button" onclick="setGoPhase(10, 'Exposé (10 min)', this)">Exposé · 10 min</button>
+          <button class="filter-pill" type="button" onclick="setGoPhase(10, 'Échange (10 min)', this)">Échange · 10 min</button>
+        </div>
+        <div class="go-timer-box">
+          <div class="small" id="goPhaseLabel" style="color:rgba(255,255,255,0.75)">Préparation (20 min)</div>
+          <div class="go-clock" id="goClock">20:00</div>
+          <div class="quicklinks" style="justify-content:center">
+            <button class="btn-accent" type="button" id="goStartBtn" onclick="toggleGoTimer()">Démarrer</button>
+            <button class="btn-secondary" type="button" onclick="resetGoTimer()">Réinitialiser</button>
+          </div>
+        </div>
+        <div class="written-task" style="margin-top:16px">
+          <label class="small" style="font-weight:700" for="goQuestion">Ma question de Grand Oral</label>
+          <textarea id="goQuestion" oninput="saveGoData()"></textarea>
+          <label class="small" style="font-weight:700" for="goPlan">Mon plan / idées clés</label>
+          <textarea id="goPlan" oninput="saveGoData()"></textarea>
+        </div>
+      </div>
+      <div class="card-panel">
+        <h2>Grille d’auto-évaluation</h2>
+        <div id="goChecklist" style="display:grid;gap:8px;margin:14px 0">
+          <label style="display:flex;gap:10px;padding:10px;border:1px solid var(--line);border-radius:10px"><input type="checkbox" data-gochk="0" onchange="updateGoScore()"> Accroche claire et problématique</label>
+          <label style="display:flex;gap:10px;padding:10px;border:1px solid var(--line);border-radius:10px"><input type="checkbox" data-gochk="1" onchange="updateGoScore()"> Vocabulaire STMG précis</label>
+          <label style="display:flex;gap:10px;padding:10px;border:1px solid var(--line);border-radius:10px"><input type="checkbox" data-gochk="2" onchange="updateGoScore()"> Plan structuré et transitions</label>
+          <label style="display:flex;gap:10px;padding:10px;border:1px solid var(--line);border-radius:10px"><input type="checkbox" data-gochk="3" onchange="updateGoScore()"> Posture et voix posée</label>
+          <label style="display:flex;gap:10px;padding:10px;border:1px solid var(--line);border-radius:10px"><input type="checkbox" data-gochk="4" onchange="updateGoScore()"> Respect du temps</label>
+          <label style="display:flex;gap:10px;padding:10px;border:1px solid var(--line);border-radius:10px"><input type="checkbox" data-gochk="5" onchange="updateGoScore()"> Réponses aux relances</label>
+        </div>
+        <div class="definition" id="goScoreBox">Score d’auto-évaluation : <strong>0 / 6</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMME -->
+  <section class="page" id="page-programme">
+    <div class="intro">
+      <div class="eyebrow">Référentiel</div>
+      <h1>Le programme STMG</h1>
+      <p>Thèmes officiels de Première et Terminale STMG.</p>
+    </div>
+    <div class="card-panel">
+      <div class="grid-2">
+        <div>
+          <h2>Première STMG</h2>
+          <details open><summary>Management &amp; SDGN</summary><ul><li>Finalités, parties prenantes, diagnostic SWOT/PESTEL</li><li>Information, SI, création de valeur, performance</li></ul></details>
+          <details open><summary>Droit &amp; Économie</summary><ul><li>Règle de droit, preuve, juridictions, contrat</li><li>Agents, marchés, revenus, croissance</li></ul></details>
+        </div>
+        <div>
+          <h2>Terminale STMG</h2>
+          <details open><summary>Tronc commun</summary><ul><li>MSGN, Philosophie, Mathématiques, Droit &amp; Économie</li></ul></details>
+          <details open><summary>Spécialités</summary><ul><li>Gestion-Finance (GF), Mercatique, RHC</li></ul></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXAMENS BLANCS -->
+  <section class="page" id="page-exams">
+    <div class="intro">
+      <div class="eyebrow">Conditions réelles</div>
+      <h1>Examens blancs</h1>
+      <p>Sujets chronométrés (25 min · 20 points) enregistrés dans ton tableau de bord.</p>
+    </div>
+    <div class="grid-3">
+      <article class="feature-card">
+        <div><span class="tag">Management · MSGN</span><h3>Diagnostic &amp; choix stratégiques</h3><p>5 questions · 20 points</p></div>
+        <button class="btn-primary" onclick="startMock('management')">Commencer</button>
+      </article>
+      <article class="feature-card">
+        <div><span class="tag">Droit</span><h3>Contrat &amp; responsabilité</h3><p>5 questions · 20 points</p></div>
+        <button class="btn-primary" onclick="startMock('droit')">Commencer</button>
+      </article>
+      <article class="feature-card">
+        <div><span class="tag tag-orange">Gestion-finance</span><h3>TVA &amp; analyse financière</h3><p>5 questions · 20 points</p></div>
+        <button class="btn-primary" onclick="startMock('finance')">Commencer</button>
+      </article>
+    </div>
+    <div class="card-panel" id="mockRunner" style="display:none;margin-top:20px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line)">
+        <div><span class="tag" id="mockSubject">EXAMEN</span><h2 id="mockTitle" style="margin:6px 0 4px">Sujet</h2></div>
+        <strong id="mockClock">25:00</strong>
+      </div>
+      <div id="mockQuestions"></div>
+      <button class="btn-accent" id="mockSubmit" onclick="submitMock()" style="margin-top:16px">Terminer et obtenir ma note</button>
+      <div id="mockResult" style="margin-top:16px"></div>
+    </div>
+  </section>
+
+  <!-- TABLEAU DE BORD -->
+  <section class="page" id="page-dashboard">
+    <div class="intro">
+      <div class="eyebrow">Progression</div>
+      <h1>Tableau de bord</h1>
+      <p>Suivi local des chapitres validés, examens blancs et temps de révision.</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card"><span class="muted small">Examens terminés</span><strong id="dashExams">0</strong></div>
+      <div class="stat-card"><span class="muted small">Meilleure note</span><strong id="dashBest">—</strong></div>
+      <div class="stat-card"><span class="muted small">Chapitres validés</span><strong id="dashChapters">0</strong></div>
+      <div class="stat-card"><span class="muted small">Temps de révision</span><strong id="dashTime">0 min</strong></div>
+    </div>
+    <div class="grid-2">
+      <div class="card-panel">
+        <h2>Historique des examens</h2>
+        <div id="dashHistory" class="muted small">Aucun examen terminé pour le moment.</div>
+      </div>
+      <div class="card-panel">
+        <h2>Actions rapides</h2>
+        <div class="quicklinks">
+          <a class="btn-accent" href="#page-bulletin">Ouvrir mon bulletin</a>
+          <a class="btn-primary" href="#page-revision">Reprendre les révisions</a>
+          <button class="btn-secondary" onclick="resetProgress()" style="color:var(--danger)">Réinitialiser</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MON ESPACE -->
+  <section class="page" id="page-account">
+    <div class="intro">
+      <div class="eyebrow">Paramètres</div>
+      <h1>Mon espace</h1>
+      <p>Profil local enregistré dans ton navigateur.</p>
+    </div>
+    <div class="card-panel">
+      <form id="profileForm" class="profile-form" onsubmit="saveProfile(event)">
+        <label>Prénom ou pseudo<input id="profileName" type="text" maxlength="40" placeholder="Ex. : Alex"></label>
+        <label>Niveau<select id="profileLevel"><option>Première STMG</option><option>Terminale STMG</option></select></label>
+        <label>Spécialité<select id="profileSpecialty"><option>Gestion-finance</option><option>Mercatique</option><option>Ressources humaines et communication</option></select></label>
+        <button class="btn-primary" type="submit" style="align-self:end">Enregistrer</button>
+      </form>
+      <p id="profileMessage" class="muted small">Stockage 100 % local.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>STMG Academy</strong> · Version 6.1 — Multi-écrans · Analyseur de bulletin &amp; Orientation enrichie · Stockage local.
+</footer>
+
+<!-- CALCULATRICE FLOTTANTE -->
+<button class="calc-fab" type="button" aria-label="Ouvrir la calculatrice" onclick="toggleCalc()">🧮</button>
+<div class="calc-widget" id="calcWidget">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:#fff;font-size:13px;font-weight:700">
+    <span>Calculatrice STMG</span>
+    <button type="button" onclick="toggleCalc()" style="background:none;border:0;color:#fff">✕</button>
+  </div>
+  <input class="calc-display" id="calcDisplay" type="text" value="0" readonly>
+  <div class="calc-grid">
+    <button type="button" class="clr" onclick="calcClear()">C</button>
+    <button type="button" onclick="calcInput('(')">(</button>
+    <button type="button" onclick="calcInput(')')">)</button>
+    <button type="button" class="op" onclick="calcInput('/')">÷</button>
+    <button type="button" onclick="calcInput('7')">7</button>
+    <button type="button" onclick="calcInput('8')">8</button>
+    <button type="button" onclick="calcInput('9')">9</button>
+    <button type="button" class="op" onclick="calcInput('*')">×</button>
+    <button type="button" onclick="calcInput('4')">4</button>
+    <button type="button" onclick="calcInput('5')">5</button>
+    <button type="button" onclick="calcInput('6')">6</button>
+    <button type="button" class="op" onclick="calcInput('-')">−</button>
+    <button type="button" onclick="calcInput('1')">1</button>
+    <button type="button" onclick="calcInput('2')">2</button>
+    <button type="button" onclick="calcInput('3')">3</button>
+    <button type="button" class="op" onclick="calcInput('+')">+</button>
+    <button type="button" onclick="calcInput('0')">0</button>
+    <button type="button" onclick="calcInput('.')">.</button>
+    <button type="button" class="eq" onclick="calcEval()">=</button>
+  </div>
+</div>
+
+<script>
+/* ===== DONNÉES DE RÉVISION ===== */
+const data = {
+  "Première": {
+    "Management": [
+      {
+        "title": "PESTEL",
+        "desc": "Analyse macro-environnementale (Politique, Économique, Socioculturel, Technologique, Écologique, Légal).",
+        "estimated": 9,
+        "body": "<p>La grille <strong>PESTEL</strong> recense les facteurs externes sur lesquels l’entreprise n’a pas de prise directe mais qu’elle doit anticiper.</p><div class='definition'><b>Repère :</b> P-E-S-T-E-L permet d’identifier opportunités et menaces.</div>",
+        "q": "Quel facteur relève du « E » écologique de PESTEL ?",
+        "opts": [
+          "Norme zéro carbone",
+          "Taux directeur BCE",
+          "Vieillissement"
+        ],
+        "a": 0,
+        "ex": "Les contraintes environnementales relèvent du pilier écologique.",
+        "written": [
+          {
+            "prompt": "Classe une nouvelle loi sur l’affichage environnemental.",
+            "solution": "Facteur Légal (L) et Écologique (E) du macro-environnement."
+          }
+        ]
+      },
+      {
+        "title": "Diagnostic stratégique",
+        "desc": "Évaluation croisée des ressources internes et des contraintes externes.",
+        "estimated": 10,
+        "body": "<p>Le diagnostic stratégique éclaire les choix de périmètre, d’investissement et de compétitivité.</p>",
+        "q": "Le diagnostic stratégique sert avant tout à…",
+        "opts": [
+          "Décider des orientations durables",
+          "Calculer la paie",
+          "Clôturer le journal"
+        ],
+        "a": 0,
+        "ex": "Il précède la formulation de la stratégie.",
+        "written": [
+          {
+            "prompt": "Pourquoi croiser diagnostic interne et externe ?",
+            "solution": "Pour aligner compétences clés et opportunités de marché."
+          }
+        ]
+      },
+      {
+        "title": "Macro-environnement et micro-environnement",
+        "desc": "Distinguer l’environnement global des acteurs proches du marché.",
+        "estimated": 9,
+        "body": "<p>Le <strong>macro-environnement</strong> touche toutes les organisations ; le <strong>micro-environnement</strong> regroupe clients, fournisseurs, concurrents, substituts et entrants potentiels.</p>",
+        "q": "Un concurrent direct appartient au…",
+        "opts": [
+          "Micro-environnement",
+          "Macro-environnement",
+          "Bilan comptable"
+        ],
+        "a": 0,
+        "ex": "Acteur proche du marché.",
+        "written": [
+          {
+            "prompt": "Cite deux composantes du micro-environnement.",
+            "solution": "Clients et fournisseurs."
+          }
+        ]
+      },
+      {
+        "title": "Les stratégies de DAS",
+        "desc": "Délimiter les Domaines d’Activité Stratégiques et leurs facteurs clés de succès.",
+        "estimated": 10,
+        "body": "<p>Un <strong>DAS</strong> associe un couple produit/marché, des concurrents spécifiques et des compétences dédiées.</p>",
+        "q": "Un DAS se définit par…",
+        "opts": [
+          "Un couple marché / technologie / compétences",
+          "Un numéro SIRET",
+          "Un taux de TVA"
+        ],
+        "a": 0,
+        "ex": "Critères de segmentation stratégique.",
+        "written": [
+          {
+            "prompt": "Intérêt de découper l’activité en DAS.",
+            "solution": "Adapter l’allocation des ressources à chaque segment."
+          }
+        ]
+      },
+      {
+        "title": "Diversification",
+        "desc": "Élargir le portefeuille d’activités vers de nouveaux marchés ou produits.",
+        "estimated": 9,
+        "body": "<p>La diversification réduit la dépendance à un seul marché mais comporte un risque de dispersion.</p>",
+        "q": "Avantage principal de la diversification :",
+        "opts": [
+          "Répartir les risques",
+          "Supprimer les coûts fixes",
+          "Annuler la concurrence"
+        ],
+        "a": 0,
+        "ex": "Mutualisation des risques.",
+        "written": [
+          {
+            "prompt": "Limite majeure de la diversification.",
+            "solution": "Complexité de pilotage et perte de lisibilité."
+          }
+        ]
+      },
+      {
+        "title": "Intégration",
+        "desc": "Internaliser des étapes amont ou aval de la chaîne de valeur.",
+        "estimated": 9,
+        "body": "<p>L’intégration verticale rapproche de la matière (amont) ou du client final (aval).</p>",
+        "q": "L’intégration en amont consiste à…",
+        "opts": [
+          "Maîtriser l’approvisionnement",
+          "Sous-traiter la logistique",
+          "Fermer l’atelier"
+        ],
+        "a": 0,
+        "ex": "Contrôle des intrants.",
+        "written": [
+          {
+            "prompt": "Donne un exemple d’intégration aval.",
+            "solution": "Un fabricant qui ouvre ses propres boutiques."
+          }
+        ]
+      },
+      {
+        "title": "Externalisation",
+        "desc": "Confier une activité secondaire ou support à un prestataire externe.",
+        "estimated": 9,
+        "body": "<p>Permet de recentrer les ressources sur le cœur de métier, sous réserve de dépendance contractuelle.</p>",
+        "q": "L’externalisation vise d’abord à…",
+        "opts": [
+          "Recentrer sur le cœur de métier",
+          "Augmenter le capital social",
+          "Supprimer les contrats"
+        ],
+        "a": 0,
+        "ex": "Recherche d’agilité et de coûts maîtrisés.",
+        "written": [
+          {
+            "prompt": "Risque de l’externalisation.",
+            "solution": "Perte de savoir-faire ou dépendance au prestataire."
+          }
+        ]
+      },
+      {
+        "title": "Internationalisation",
+        "desc": "Développer l’activité au-delà du marché domestique.",
+        "estimated": 10,
+        "body": "<p>Exportation, implantation commerciale, partenariat local ou production délocalisée.</p>",
+        "q": "Facteur clé d’internationalisation :",
+        "opts": [
+          "Taille du marché et barrières douanières",
+          "Uniquement la TVA locale",
+          "Le code NAF"
+        ],
+        "a": 0,
+        "ex": "Arbitrage entre coûts, accès et risques.",
+        "written": [
+          {
+            "prompt": "Cite un frein à l’internationalisation.",
+            "solution": "Différences réglementaires, culturelles ou de change."
+          }
+        ]
+      },
+      {
+        "title": "Croissance externe",
+        "desc": "Croître par acquisition, fusion, prise de contrôle ou alliance.",
+        "estimated": 9,
+        "body": "<p>Gain rapide de parts de marché et de compétences, avec risque d’intégration culturelle.</p>",
+        "q": "Exemple de croissance externe :",
+        "opts": [
+          "Rachat d’un concurrent",
+          "Autofinancement d’une machine",
+          "Recrutement d’un stagiaire"
+        ],
+        "a": 0,
+        "ex": "Opération via le marché des entreprises.",
+        "written": [
+          {
+            "prompt": "Principal défi d’une fusion.",
+            "solution": "Harmoniser les systèmes d’information et cultures."
+          }
+        ]
+      },
+      {
+        "title": "Croissance interne",
+        "desc": "Se développer par ses propres moyens (R&D, investissements, recrutement).",
+        "estimated": 9,
+        "body": "<p>Préserve l’identité et l’autonomie, mais le déploiement est plus progressif.</p>",
+        "q": "Atout de la croissance interne :",
+        "opts": [
+          "Maîtrise de la culture d’entreprise",
+          "Rapidité immédiate sans effort",
+          "Absence d’investissement"
+        ],
+        "a": 0,
+        "ex": "Développement organique.",
+        "written": [
+          {
+            "prompt": "Quand privilégier la croissance interne ?",
+            "solution": "Quand l’entreprise dispose de compétences rares à protéger."
+          }
+        ]
+      },
+      {
+        "title": "Les finalités de l’entreprise",
+        "desc": "Raison d’être économique, sociale et sociétale.",
+        "estimated": 8,
+        "body": "<p>La finalité dépasse le seul profit immédiat et guide les décisions durables.</p><div class='definition'><b>À retenir :</b> finalité ≠ objectif chiffré.</div>",
+        "q": "Un objectif est…",
+        "opts": [
+          "Mesurable et daté",
+          "Toujours vague",
+          "Une charge"
+        ],
+        "a": 0,
+        "ex": "L’objectif opérationnalise la finalité.",
+        "written": [
+          {
+            "prompt": "Donne un exemple de finalité sociétale.",
+            "solution": "Réduire l’empreinte carbone de la production."
+          }
+        ]
+      },
+      {
+        "title": "Les parties prenantes",
+        "desc": "Acteurs internes et externes influencés par l’organisation.",
+        "estimated": 8,
+        "body": "<p>Actionnaires, salariés, clients, fournisseurs, État, riverains et ONG.</p>",
+        "q": "Une partie prenante interne est…",
+        "opts": [
+          "Un salarié",
+          "Un concurrent",
+          "Un fournisseur"
+        ],
+        "a": 0,
+        "ex": "Membre de l’organisation.",
+        "written": [
+          {
+            "prompt": "Cite deux attentes divergentes.",
+            "solution": "Dividendes pour actionnaires vs salaires/conditions."
+          }
+        ]
+      },
+      {
+        "title": "Élaborer le diagnostic stratégique",
+        "desc": "Synthétiser forces, faiblesses, opportunités et menaces.",
+        "estimated": 10,
+        "body": "<p>Combine l’analyse interne (ressources/compétences) et l’analyse externe (marché/PESTEL).</p>",
+        "q": "SWOT croise…",
+        "opts": [
+          "Interne et externe",
+          "Bilan et journal",
+          "TVA et amortissement"
+        ],
+        "a": 0,
+        "ex": "Forces/faiblesses + opportunités/menaces.",
+        "written": [
+          {
+            "prompt": "Rôle d’une menace dans le diagnostic.",
+            "solution": "Anticiper un risque pour adapter l’offre."
+          }
+        ]
+      },
+      {
+        "title": "Les organisations et leurs caractéristiques",
+        "desc": "Entreprises privées, organisations publiques et associations.",
+        "estimated": 9,
+        "body": "<p>Critères : statut juridique, finalité, ressources, champ d’action, activités.</p>",
+        "q": "Une association a pour but principal…",
+        "opts": [
+          "Un projet non lucratif",
+          "Le partage des bénéfices",
+          "L’émission d’actions"
+        ],
+        "a": 0,
+        "ex": "Pas de redistribution de bénéfices aux membres.",
+        "written": [
+          {
+            "prompt": "Critère d’une organisation publique.",
+            "solution": "Mission d’intérêt général et financement public."
+          }
+        ]
+      },
+      {
+        "title": "La coordination et la prise de décision",
+        "desc": "Répartition des pouvoirs et pilotage de l’action collective.",
+        "estimated": 11,
+        "body": "<p>Décisions stratégiques, tactiques, opérationnelles ; centralisation vs décentralisation.</p>",
+        "q": "Une décision opérationnelle est…",
+        "opts": [
+          "Quotidienne et réversible",
+          "Sur 10 ans",
+          "Toujours irréversible"
+        ],
+        "a": 0,
+        "ex": "Gestion courante.",
+        "written": [
+          {
+            "prompt": "Avantage de la décentralisation.",
+            "solution": "Réactivité accrue près du terrain."
+          }
+        ]
+      },
+      {
+        "title": "La performance globale",
+        "desc": "Formules financière, économique, sociale et environnementale.",
+        "estimated": 12,
+        "body": "<p>La <strong>performance globale</strong> croise 4 dimensions :</p><div class='definition'><b>Formules clés :</b><br>• <b>Financière :</b> Rentabilité financière = Résultat net / Capitaux propres ; Rentabilité commerciale = Résultat net / CA HT.<br>• <b>Économique :</b> Taux de marge = (VA / CA HT) × 100 ; Productivité = Production / Facteurs.<br>• <b>Sociale :</b> Turn-over = ((Départs + Arrivées)/2) / Effectif moyen ; Taux d’absentéisme = Heures d’absence / Heures théoriques.<br>• <b>Environnementale :</b> Intensité carbone = Émissions CO₂ / CA ou unité produite.</div>",
+        "q": "Formule de la rentabilité financière :",
+        "opts": [
+          "Résultat net / Capitaux propres",
+          "CA TTC / Effectif",
+          "Dettes / Actif"
+        ],
+        "a": 0,
+        "ex": "Mesure le rendement des capitaux apportés par les associés.",
+        "written": [
+          {
+            "prompt": "Pourquoi suivre aussi la performance sociale et environnementale ?",
+            "solution": "Pour sécuriser la pérennité, la marque et la conformité."
+          }
+        ]
+      }
+    ],
+    "Économie": [
+      {
+        "title": "Les agents économiques",
+        "desc": "Fonctions économiques des acteurs d’un territoire.",
+        "estimated": 8,
+        "body": "<p>Ménages, sociétés financières et non financières, administrations, ISBLSM, reste du monde.</p>",
+        "q": "Fonction principale des ménages :",
+        "opts": [
+          "Consommer et offrir du travail",
+          "Émettre la monnaie",
+          "Voter les lois"
+        ],
+        "a": 0,
+        "ex": "Consommation finale et offre de facteurs.",
+        "written": [
+          {
+            "prompt": "Distingue flux réel et flux monétaire.",
+            "solution": "Biens/travail vs règlements/salaires."
+          }
+        ]
+      },
+      {
+        "title": "Les choix économiques et la rareté",
+        "desc": "Arbitrages et coût d’opportunité face aux ressources limitées.",
+        "estimated": 8,
+        "body": "<p>La rareté impose de renoncer à une option pour en choisir une autre.</p>",
+        "q": "Le coût d’opportunité correspond à…",
+        "opts": [
+          "Ce à quoi l’on renonce",
+          "La TVA collectée",
+          "Le stock final"
+        ],
+        "a": 0,
+        "ex": "Arbitrage économique.",
+        "written": [
+          {
+            "prompt": "Donne un exemple de choix contraint.",
+            "solution": "Budget familial limité entre logement et loisirs."
+          }
+        ]
+      },
+      {
+        "title": "Les agents économiques et leurs échanges",
+        "desc": "Circuit économique et contreparties des opérations.",
+        "estimated": 9,
+        "body": "<p>Chaque flux réel ou financier a une contrepartie dans le circuit économique.</p>",
+        "q": "Le reste du monde désigne…",
+        "opts": [
+          "Les échanges avec l’étranger",
+          "Les collectivités locales",
+          "Les syndicats"
+        ],
+        "a": 0,
+        "ex": "Relations économiques internationales.",
+        "written": [
+          {
+            "prompt": "Donne un exemple d’administration publique.",
+            "solution": "Hôpital public ou collectivité."
+          }
+        ]
+      },
+      {
+        "title": "La production et la création de richesse",
+        "desc": "Production marchande, non marchande et valeur ajoutée.",
+        "estimated": 9,
+        "body": "<p><strong>Valeur ajoutée (VA) = Production − Consommations intermédiaires.</strong></p>",
+        "q": "Formule de la valeur ajoutée :",
+        "opts": [
+          "Production − Consommations intermédiaires",
+          "CA TTC + TVA",
+          "Salaires + Dividendes"
+        ],
+        "a": 0,
+        "ex": "Richesse créée par l’unité productive.",
+        "written": [
+          {
+            "prompt": "Différence production marchande / non marchande.",
+            "solution": "Prix couvrant au moins le coût économique vs gratuité/quasi-gratuité."
+          }
+        ]
+      },
+      {
+        "title": "La mesure de la croissance économique",
+        "desc": "PIB, taux de croissance et limites des indicateurs.",
+        "estimated": 9,
+        "body": "<p>Le PIB mesure la richesse créée sur un territoire ; limites : bien-être, écologie, inégalités.</p>",
+        "q": "Le PIB ne mesure pas…",
+        "opts": [
+          "Le bien-être global",
+          "La valeur ajoutée",
+          "La production marchande"
+        ],
+        "a": 0,
+        "ex": "Indicateur quantitatif.",
+        "written": [
+          {
+            "prompt": "Cite un indicateur complémentaire.",
+            "solution": "IDH ou empreinte écologique."
+          }
+        ]
+      },
+      {
+        "title": "Revenus, consommation et épargne",
+        "desc": "Revenu disponible, propensions et arbitrages.",
+        "estimated": 9,
+        "body": "<p>Revenu disponible = Revenus primaires + prestations − prélèvements obligatoires.</p>",
+        "q": "Propension moyenne à consommer :",
+        "opts": [
+          "Consommation / Revenu disponible",
+          "Épargne / PIB",
+          "TVA / CA"
+        ],
+        "a": 0,
+        "ex": "Part du revenu consacrée à la consommation.",
+        "written": [
+          {
+            "prompt": "Qu’est-ce que l’épargne ?",
+            "solution": "La part du revenu disponible non consommée."
+          }
+        ]
+      },
+      {
+        "title": "Financement de l’activité économique",
+        "desc": "Financement interne/externe, direct/indirect.",
+        "estimated": 9,
+        "body": "<p>Autofinancement, crédit bancaire (intermédié) et marchés financiers (désintermédié).</p>",
+        "q": "Le financement indirect passe par…",
+        "opts": [
+          "Les banques",
+          "La bourse directe",
+          "Le troc"
+        ],
+        "a": 0,
+        "ex": "Intermédiation financière.",
+        "written": [
+          {
+            "prompt": "Avantage de l’autofinancement.",
+            "solution": "Pas d’intérêts ni de dilution du capital."
+          }
+        ]
+      },
+      {
+        "title": "Le fonctionnement des marchés",
+        "desc": "Offre, demande, prix d’équilibre et élasticités.",
+        "estimated": 9,
+        "body": "<p>La confrontation de l’offre et de la demande fixe un prix et une quantité d’équilibre.</p>",
+        "q": "Si l’offre dépasse la demande, le prix tend à…",
+        "opts": [
+          "Baisser",
+          "Monter",
+          "Doubler"
+        ],
+        "a": 0,
+        "ex": "Pression baissière.",
+        "written": [
+          {
+            "prompt": "Effet d’une hausse de la demande.",
+            "solution": "Tendance à la hausse du prix à court terme."
+          }
+        ]
+      },
+      {
+        "title": "Leurs revenus et leur répartition",
+        "desc": "Revenus primaires, redistribution et réduction des inégalités.",
+        "estimated": 9,
+        "body": "<p>Revenus du travail, du capital et mixtes ; protection sociale et fiscalité redistributive.</p>",
+        "q": "Un revenu de transfert provient…",
+        "opts": [
+          "De la redistribution",
+          "D’une vente de stock",
+          "D’un amortissement"
+        ],
+        "a": 0,
+        "ex": "Prestations sociales.",
+        "written": [
+          {
+            "prompt": "Rôle de l’impôt progressif.",
+            "solution": "Atténuer les écarts de revenus."
+          }
+        ]
+      }
+    ],
+    "Droit": [
+      {
+        "title": "Le syllogisme juridique",
+        "desc": "Méthode Majeure / Mineure / Conclusion.",
+        "estimated": 9,
+        "body": "<p>Règle de droit → qualification des faits → solution juridique.</p>",
+        "q": "La majeure est…",
+        "opts": [
+          "La règle de droit",
+          "Les faits",
+          "Le verdict"
+        ],
+        "a": 0,
+        "ex": "Prémisse juridique.",
+        "written": [
+          {
+            "prompt": "Résume les 3 étapes.",
+            "solution": "Majeure (règle), Mineure (faits qualifiés), Conclusion."
+          }
+        ]
+      },
+      {
+        "title": "Le droit de propriété",
+        "desc": "Usus, fructus, abusus et limites légales.",
+        "estimated": 9,
+        "body": "<p>Droit d’utiliser (usus), de percevoir les fruits (fructus) et de disposer (abusus).</p>",
+        "q": "L’abusus correspond au droit de…",
+        "opts": [
+          "Vendre ou transformer",
+          "Louer uniquement",
+          "Emprunter"
+        ],
+        "a": 0,
+        "ex": "Disposition du bien.",
+        "written": [
+          {
+            "prompt": "Limite au droit de propriété.",
+            "solution": "Servitudes, urbanisme, expropriation."
+          }
+        ]
+      },
+      {
+        "title": "La preuve en droit",
+        "desc": "Charge de la preuve et modes de preuve.",
+        "estimated": 8,
+        "body": "<p>Preuve parfaite (acte authentique, écrit signé), imparfaite, libre (en droit commercial).</p>",
+        "q": "En matière commerciale, la preuve est…",
+        "opts": [
+          "Libre",
+          "Exclusivement notariale",
+          "Interdite"
+        ],
+        "a": 0,
+        "ex": "Liberté de la preuve entre commerçants.",
+        "written": [
+          {
+            "prompt": "Qui supporte la charge de la preuve ?",
+            "solution": "Celui qui réclame l’exécution d’une obligation."
+          }
+        ]
+      },
+      {
+        "title": "Les différents types de juridictions",
+        "desc": "Ordres judiciaire et administratif, degrés et recours.",
+        "estimated": 9,
+        "body": "<p>Tribunal judiciaire, prud’hommes, tribunal administratif ; appel et cassation.</p>",
+        "q": "Un litige avec l’administration relève…",
+        "opts": [
+          "Du juge administratif",
+          "Du juge pénal",
+          "Du notaire"
+        ],
+        "a": 0,
+        "ex": "Ordre administratif.",
+        "written": [
+          {
+            "prompt": "Rôle de la Cour de cassation.",
+            "solution": "Contrôler la conformité de la décision à la règle de droit."
+          }
+        ]
+      }
+    ],
+    "SDGN": [
+      {
+        "title": "La création de valeur",
+        "desc": "Valeur financière, perçue, organisationnelle et sociale.",
+        "estimated": 8,
+        "body": "<p>La valeur créée se mesure par des indicateurs financiers et non financiers.</p>",
+        "q": "La valeur perçue dépend…",
+        "opts": [
+          "Du client",
+          "Du seul bilan",
+          "De l’URSSAF"
+        ],
+        "a": 0,
+        "ex": "Appréciation subjective.",
+        "written": [
+          {
+            "prompt": "Cite deux formes de valeur.",
+            "solution": "Valeur financière et valeur sociale."
+          }
+        ]
+      },
+      {
+        "title": "L’individu dans l’organisation",
+        "desc": "Motivation, conditions de travail et coopération.",
+        "estimated": 8,
+        "body": "<p>Autonomie, reconnaissance, compétences et prévention des risques psychosociaux.</p>",
+        "q": "Levier de motivation durable :",
+        "opts": [
+          "Autonomie et reconnaissance",
+          "Absence d’objectifs",
+          "Isolement"
+        ],
+        "a": 0,
+        "ex": "Engagement humain.",
+        "written": [
+          {
+            "prompt": "Lien satisfaction / qualité.",
+            "solution": "Des équipes impliquées réduisent les défauts."
+          }
+        ]
+      },
+      {
+        "title": "Les ressources humaines et le coût du travail",
+        "desc": "Masse salariale, charges sociales et productivité.",
+        "estimated": 9,
+        "body": "<p>Coût du travail = rémunérations brutes + cotisations patronales, rapporté à la productivité.</p>",
+        "q": "Le coût salarial unitaire dépend de…",
+        "opts": [
+          "Rémunération et productivité",
+          "La TVA collectée",
+          "Le capital social"
+        ],
+        "a": 0,
+        "ex": "Arbitrage coût / efficacité.",
+        "written": [
+          {
+            "prompt": "Comment réduire le coût unitaire ?",
+            "solution": "Par la formation, l’organisation ou l’équipement."
+          }
+        ]
+      },
+      {
+        "title": "L’information comme ressource",
+        "desc": "Qualité, coût, sécurité et accessibilité de l’information.",
+        "estimated": 9,
+        "body": "<p>Fiabilité, pertinence, fraîcheur et protection (RGPD, cybersécurité).</p>",
+        "q": "Critère de qualité d’une information :",
+        "opts": [
+          "Fiabilité et pertinence",
+          "Ancienneté",
+          "Opacité"
+        ],
+        "a": 0,
+        "ex": "Aide à la décision.",
+        "written": [
+          {
+            "prompt": "Risque d’une information erronée.",
+            "solution": "Mauvaise décision commerciale ou financière."
+          }
+        ]
+      },
+      {
+        "title": "Le partage de l’information et l’intelligence collective",
+        "desc": "Outils collaboratifs, gouvernance et co-construction.",
+        "estimated": 9,
+        "body": "<p>Partager les savoirs accélère l’innovation mais exige des droits d’accès clairs.</p>",
+        "q": "L’intelligence collective suppose…",
+        "opts": [
+          "Partage et coopération",
+          "Rétention d’info",
+          "Absence de règles"
+        ],
+        "a": 0,
+        "ex": "Synergie des compétences.",
+        "written": [
+          {
+            "prompt": "Limite d’un partage mal encadré.",
+            "solution": "Fuites de données ou confusion des rôles."
+          }
+        ]
+      },
+      {
+        "title": "La création de valeur et leurs performances",
+        "desc": "Pilotage par tableaux de bord équilibrés.",
+        "estimated": 9,
+        "body": "<p>Croiser marge, trésorerie, satisfaction client et empreinte écologique.</p>",
+        "q": "Un KPI est…",
+        "opts": [
+          "Un indicateur clé de performance",
+          "Un compte bancaire",
+          "Un contrat"
+        ],
+        "a": 0,
+        "ex": "Mesure d’objectif.",
+        "written": [
+          {
+            "prompt": "Limite d’un indicateur unique.",
+            "solution": "Vision partielle de la performance."
+          }
+        ]
+      },
+      {
+        "title": "Le temps et le risque de la gestion",
+        "desc": "Horizon court/long terme, incertitude et prévention.",
+        "estimated": 9,
+        "body": "<p>Anticipation des risques financiers, juridiques, numériques et climatiques.</p>",
+        "q": "Face à un risque identifié, l’organisation peut…",
+        "opts": [
+          "Prévenir, réduire ou transférer",
+          "Ignorer le délai",
+          "Supprimer le bilan"
+        ],
+        "a": 0,
+        "ex": "Gestion proactive.",
+        "written": [
+          {
+            "prompt": "Intérêt de la veille.",
+            "solution": "Détecter précocement les ruptures."
+          }
+        ]
+      },
+      {
+        "title": "Information, données et système d’information",
+        "desc": "Donnée brute, information contextualisée et SI.",
+        "estimated": 9,
+        "body": "<p>Le SI collecte, stocke, traite et diffuse l’information nécessaire au pilotage.</p>",
+        "q": "Un SI sert à…",
+        "opts": [
+          "Collecter, stocker, traiter et diffuser",
+          "Fabriquer des palettes",
+          "Fixer le SMIC"
+        ],
+        "a": 0,
+        "ex": "Fonction globale du SI.",
+        "written": [
+          {
+            "prompt": "Différence donnée / information.",
+            "solution": "Donnée brute vs donnée interprétée."
+          }
+        ]
+      },
+      {
+        "title": "Système d’information et processus",
+        "desc": "Automatisation, ERP et cohérence des flux.",
+        "estimated": 10,
+        "body": "<p>Les processus (achat, vente, RH) s’appuient sur des bases partagées et contrôlées.</p>",
+        "q": "Un ERP permet…",
+        "opts": [
+          "D’intégrer les processus de gestion",
+          "De supprimer la compta",
+          "D’éviter les sauvegardes"
+        ],
+        "a": 0,
+        "ex": "Base unique partagée.",
+        "written": [
+          {
+            "prompt": "Avantage d’un processus tracé.",
+            "solution": "Auditabilité et réduction des erreurs."
+          }
+        ]
+      }
+    ]
+  },
+  "Terminale": {
+    "MSGN": [
+      {
+        "title": "Quels produits pour quels besoins ?",
+        "desc": "Adéquation offre/marché, innovation et valeur.",
+        "estimated": 9,
+        "body": "<p>Analyse des attentes clients et du cycle de vie.</p>",
+        "q": "Un besoin latent est…",
+        "opts": [
+          "Non encore exprimé clairement",
+          "Toujours solvable",
+          "Une charge fixe"
+        ],
+        "a": 0,
+        "ex": "À révéler par l’étude.",
+        "written": [
+          {
+            "prompt": "Différence besoin / désir.",
+            "solution": "Nécessité vs préférence orientée."
+          }
+        ]
+      },
+      {
+        "title": "Les choix stratégiques et les avantages concurrentiels",
+        "desc": "Domination par les coûts, différenciation, focalisation.",
+        "estimated": 10,
+        "body": "<p>Construire un avantage défendable face aux concurrents.</p>",
+        "q": "La différenciation vise…",
+        "opts": [
+          "Une offre distincte",
+          "Le prix le plus bas",
+          "Zéro pub"
+        ],
+        "a": 0,
+        "ex": "Écart perçu.",
+        "written": [
+          {
+            "prompt": "Limite de la domination par les coûts.",
+            "solution": "Pression sur les marges."
+          }
+        ]
+      },
+      {
+        "title": "La croissance et le développement des organisations",
+        "desc": "Croissance interne, externe et conjointe.",
+        "estimated": 11,
+        "body": "<p>Pilotage des ressources et alliances stratégiques.</p>",
+        "q": "La croissance externe consiste à…",
+        "opts": [
+          "Acquérir ou fusionner",
+          "Réduire les effectifs",
+          "Fermer un site"
+        ],
+        "a": 0,
+        "ex": "Gain rapide de taille.",
+        "written": [
+          {
+            "prompt": "Risque d’une fusion.",
+            "solution": "Choc culturel."
+          }
+        ]
+      },
+      {
+        "title": "Les différents types de modèles économiques",
+        "desc": "Freemium, abonnement, marketplace, vente directe.",
+        "estimated": 10,
+        "body": "<p>Comment l’organisation crée, délivre et capture de la valeur.</p>",
+        "q": "Un modèle par abonnement favorise…",
+        "opts": [
+          "La récurrence des revenus",
+          "La hausse du stock",
+          "La suppression du SAV"
+        ],
+        "a": 0,
+        "ex": "Visibilité de trésorerie.",
+        "written": [
+          {
+            "prompt": "Cite un modèle numérique.",
+            "solution": "Freemium ou marketplace."
+          }
+        ]
+      },
+      {
+        "title": "Styles de direction",
+        "desc": "Directif, persuasif, participatif, délégatif.",
+        "estimated": 9,
+        "body": "<p>Adaptation du management au contexte et à la maturité des équipes.</p>",
+        "q": "Le style participatif favorise…",
+        "opts": [
+          "La co-construction",
+          "L’obéissance aveugle",
+          "L’absence de suivi"
+        ],
+        "a": 0,
+        "ex": "Engagement collectif.",
+        "written": [
+          {
+            "prompt": "Quand utiliser le style directif ?",
+            "solution": "Urgence ou manque d’expérience."
+          }
+        ]
+      },
+      {
+        "title": "La logistique et la chaîne d’approvisionnement",
+        "desc": "Flux physiques et d’information, gestion des stocks, flux tendus et omnicanalité.",
+        "estimated": 10,
+        "body": "<p>La <strong>logistique</strong> coordonne les flux entrants (approvisionnement), internes (production, stockage) et sortants (préparation, transport, retours) ainsi que les flux d’information associés.</p><div class='definition'><b>Enjeux clés :</b> maîtrise des délais, réduction des ruptures et du BFR, décarbonation du transport.</div>",
+        "q": "Quel est l’objectif principal de la gestion en flux tendus (juste-à-temps) ?",
+        "opts": [
+          "Réduire les stocks dormants et le BFR",
+          "Augmenter la TVA collectée",
+          "Supprimer tout transport"
+        ],
+        "a": 0,
+        "ex": "Le flux tendu limite l’immobilisation de trésorerie, au prix d’une dépendance accrue aux délais.",
+        "written": [
+          {
+            "prompt": "Cite un risque majeur d’une chaîne logistique très tendue.",
+            "solution": "Rupture d’approvisionnement en cas d’aléa climatique, géopolitique ou de transport."
+          }
+        ]
+      }
+    ],
+    "Mercatique": [
+      {
+        "title": "La démarche mercatique",
+        "desc": "Étude de marché, veille et stratégie client.",
+        "estimated": 9,
+        "body": "<p>Relier connaissance client et décisions commerciales.</p>",
+        "q": "La mercatique vise…",
+        "opts": [
+          "La valeur partagée client/entreprise",
+          "La hausse des charges",
+          "L’absence de cible"
+        ],
+        "a": 0,
+        "ex": "Orientation marché.",
+        "written": [
+          {
+            "prompt": "Différence mercatique stratégique / opérationnelle.",
+            "solution": "Choix de ciblage vs leviers 4P."
+          }
+        ]
+      },
+      {
+        "title": "Segmentation, ciblage et positionnement",
+        "desc": "Découper, sélectionner et ancrer l’offre.",
+        "estimated": 10,
+        "body": "<p>SCP : critères pertinents, choix de segments, promesse distinctive.</p>",
+        "q": "Le positionnement est…",
+        "opts": [
+          "La place visée dans l’esprit client",
+          "La marge brute",
+          "Le lieu de livraison"
+        ],
+        "a": 0,
+        "ex": "Différenciation perçue.",
+        "written": [
+          {
+            "prompt": "Qualité d’un bon positionnement.",
+            "solution": "Clair, crédible et durable."
+          }
+        ]
+      },
+      {
+        "title": "La définition de l’offre et la gamme",
+        "desc": "Largeur, profondeur, longueur et marque.",
+        "estimated": 9,
+        "body": "<p>Gestion du portefeuille produits et services associés.</p>",
+        "q": "La profondeur de gamme correspond au…",
+        "opts": [
+          "Nombre de déclinaisons d’un produit",
+          "Nombre de familles",
+          "Chiffre d’affaires"
+        ],
+        "a": 0,
+        "ex": "Variantes d’un même produit.",
+        "written": [
+          {
+            "prompt": "Rôle d’un produit d’appel.",
+            "solution": "Attirer du trafic."
+          }
+        ]
+      },
+      {
+        "title": "La politique de prix",
+        "desc": "Coûts, demande, concurrence, pénétration et écrémage.",
+        "estimated": 9,
+        "body": "<p>Arbitrage volume / marge selon l’élasticité.</p>",
+        "q": "L’écrémage pratique…",
+        "opts": [
+          "Un prix élevé au lancement",
+          "La gratuité",
+          "Le coût marginal"
+        ],
+        "a": 0,
+        "ex": "Cibler les primo-adoptants.",
+        "written": [
+          {
+            "prompt": "Condition de l’écrémage.",
+            "solution": "Innovation marquée."
+          }
+        ]
+      },
+      {
+        "title": "La distribution et l’omnicanalité",
+        "desc": "Circuits courts/longs et parcours sans couture.",
+        "estimated": 9,
+        "body": "<p>Cohérence entre point de vente physique, web et mobile.</p>",
+        "q": "L’omnicanalité désigne…",
+        "opts": [
+          "L’intégration fluide des canaux",
+          "La vente uniquement en boutique",
+          "Zéro stock"
+        ],
+        "a": 0,
+        "ex": "Continuité d’expérience.",
+        "written": [
+          {
+            "prompt": "Avantage du circuit court.",
+            "solution": "Proximité et maîtrise de marge."
+          }
+        ]
+      },
+      {
+        "title": "La communication commerciale",
+        "desc": "Média, hors-média, influence et mesure d’impact.",
+        "estimated": 9,
+        "body": "<p>Adapter le message et le canal à la cible.</p>",
+        "q": "Indicateur de communication :",
+        "opts": [
+          "Mémorisation et conversion",
+          "Taux d’amortissement",
+          "Capital social"
+        ],
+        "a": 0,
+        "ex": "Efficacité du plan.",
+        "written": [
+          {
+            "prompt": "Différence cible / acheteur.",
+            "solution": "L’acheteur n’est pas toujours l’utilisateur."
+          }
+        ]
+      },
+      {
+        "title": "La relation client et la fidélisation",
+        "desc": "CRM, satisfaction, NPS et valeur vie client.",
+        "estimated": 9,
+        "body": "<p>Retenir coûte souvent moins cher que prospecter.</p>",
+        "q": "Le NPS mesure…",
+        "opts": [
+          "La recommandation client",
+          "La TVA collectée",
+          "Le stock moyen"
+        ],
+        "a": 0,
+        "ex": "Net Promoter Score.",
+        "written": [
+          {
+            "prompt": "Levier de fidélisation.",
+            "solution": "Programme relationnel et SAV."
+          }
+        ]
+      }
+    ],
+    "Gestion-finance": [
+      {
+        "title": "Analyser le bilan et l’équilibre financier",
+        "desc": "FRNG, BFR, trésorerie nette et solvabilité.",
+        "estimated": 11,
+        "body": "<p>TN = FRNG − BFR.</p>",
+        "q": "Trésorerie nette =",
+        "opts": [
+          "FRNG − BFR",
+          "FRNG + BFR",
+          "CA − TVA"
+        ],
+        "a": 0,
+        "ex": "Équilibre global.",
+        "written": [
+          {
+            "prompt": "Effet d’une hausse du BFR.",
+            "solution": "Réduit la trésorerie nette."
+          }
+        ]
+      },
+      {
+        "title": "Les amortissements et la valeur des actifs",
+        "desc": "Linéaire, prorata temporis et VNC.",
+        "estimated": 11,
+        "body": "<p>VNC = VO − Cumul des amortissements.</p>",
+        "q": "VNC =",
+        "opts": [
+          "VO − Amortissements cumulés",
+          "CA − Charges",
+          "Actif − Trésorerie"
+        ],
+        "a": 0,
+        "ex": "Valeur comptable nette.",
+        "written": [
+          {
+            "prompt": "Point de départ.",
+            "solution": "Mise en service."
+          }
+        ]
+      },
+      {
+        "title": "La TVA et les opérations courantes",
+        "desc": "TVA collectée, déductible et TVA à décaisser.",
+        "estimated": 11,
+        "body": "<p>TVA à décaisser = TVA collectée − TVA déductible.</p>",
+        "q": "TVA sur 1 000 € HT à 20 % :",
+        "opts": [
+          "200 €",
+          "100 €",
+          "1 200 €"
+        ],
+        "a": 0,
+        "ex": "1 000 × 0,20.",
+        "written": [
+          {
+            "prompt": "Crédit de TVA.",
+            "solution": "TVA déductible > TVA collectée."
+          }
+        ]
+      },
+      {
+        "title": "Coûts, marges et seuil de rentabilité",
+        "desc": "Charges fixes/variables, MSCV et point mort.",
+        "estimated": 12,
+        "body": "<p>Seuil = Charges fixes / Taux de MSCV.</p>",
+        "q": "Au seuil de rentabilité, le résultat est…",
+        "opts": [
+          "Nul (0 €)",
+          "Maximum",
+          "Négatif"
+        ],
+        "a": 0,
+        "ex": "Couverture exacte.",
+        "written": [
+          {
+            "prompt": "Effet d’une hausse des charges fixes.",
+            "solution": "Relève le seuil de rentabilité."
+          }
+        ]
+      },
+      {
+        "title": "Le budget de trésorerie",
+        "desc": "Encaissements, décaissements et anticipation des déficits.",
+        "estimated": 11,
+        "body": "<p>Prévoir les décalages de paiement.</p>",
+        "q": "Un budget de trésorerie permet…",
+        "opts": [
+          "D’anticiper les besoins de financement",
+          "De supprimer la TVA",
+          "D’annuler le BFR"
+        ],
+        "a": 0,
+        "ex": "Pilotage court terme.",
+        "written": [
+          {
+            "prompt": "Solution à un déficit ponctuel.",
+            "solution": "Découvert autorisé ou escompte."
+          }
+        ]
+      },
+      {
+        "title": "La capacité d’autofinancement (CAF) et diagnostic",
+        "desc": "Ressource interne dégagée par l’activité.",
+        "estimated": 11,
+        "body": "<p>CAF = Résultat net + Dotations − Reprises (hors cessions).</p>",
+        "q": "La CAF mesure…",
+        "opts": [
+          "La ressource interne générée",
+          "Le stock final",
+          "La TVA due"
+        ],
+        "a": 0,
+        "ex": "Financement durable.",
+        "written": [
+          {
+            "prompt": "Utilité de la CAF.",
+            "solution": "Rembourser l’emprunt et investir."
+          }
+        ]
+      }
+    ],
+    "Ressources humaines et communication": [
+      {
+        "title": "La motivation et l’implication",
+        "desc": "Facteurs intrinsèques, extrinsèques et reconnaissance.",
+        "estimated": 9,
+        "body": "<p>Mobiliser durablement les salariés.</p>",
+        "q": "Levier non financier :",
+        "opts": [
+          "Autonomie et reconnaissance",
+          "Baisse du salaire",
+          "Isolement"
+        ],
+        "a": 0,
+        "ex": "Engagement durable.",
+        "written": [
+          {
+            "prompt": "Motivation vs satisfaction.",
+            "solution": "Élan d’action vs ressenti."
+          }
+        ]
+      },
+      {
+        "title": "La GPEC et le développement des compétences",
+        "desc": "Anticipation des emplois, formation et polyvalence.",
+        "estimated": 9,
+        "body": "<p>Adapter les compétences aux évolutions technologiques.</p>",
+        "q": "La GPEC vise…",
+        "opts": [
+          "Anticiper les besoins en compétences",
+          "Supprimer le dialogue social",
+          "Calculer la TVA"
+        ],
+        "a": 0,
+        "ex": "Gestion prévisionnelle.",
+        "written": [
+          {
+            "prompt": "Rôle de l’onboarding.",
+            "solution": "Réduire le turn-over précoce."
+          }
+        ]
+      },
+      {
+        "title": "Rémunération et QVCT",
+        "desc": "Rémunération globale, équilibre vie pro/perso et RPS.",
+        "estimated": 10,
+        "body": "<p>Qualité de vie et des conditions de travail.</p>",
+        "q": "La QVCT contribue à…",
+        "opts": [
+          "Prévenir l’absentéisme et les RPS",
+          "Augmenter le BFR",
+          "Supprimer le contrat"
+        ],
+        "a": 0,
+        "ex": "Santé et performance.",
+        "written": [
+          {
+            "prompt": "Exemple d’avantage périphérique.",
+            "solution": "Mutuelle ou titres-restaurant."
+          }
+        ]
+      },
+      {
+        "title": "Communication interne et cohésion",
+        "desc": "Flux descendants, ascendants, transversaux.",
+        "estimated": 10,
+        "body": "<p>Aligner les équipes et faire remonter le terrain.</p>",
+        "q": "Communication ascendante :",
+        "opts": [
+          "Remontée des idées du terrain",
+          "Imposer un tarif",
+          "Clôturer le bilan"
+        ],
+        "a": 0,
+        "ex": "Écoute interne.",
+        "written": [
+          {
+            "prompt": "Limite d’une note seule.",
+            "solution": "Peu d’interaction."
+          }
+        ]
+      },
+      {
+        "title": "Gestion des conflits et dialogue social",
+        "desc": "Négociation, médiation, partenaires sociaux.",
+        "estimated": 11,
+        "body": "<p>Résoudre les tensions de façon constructive.</p>",
+        "q": "La médiation cherche…",
+        "opts": [
+          "Un accord apaisé avec un tiers neutre",
+          "L’escalade",
+          "La rupture"
+        ],
+        "a": 0,
+        "ex": "Déblocage.",
+        "written": [
+          {
+            "prompt": "Première étape.",
+            "solution": "Clarifier les faits."
+          }
+        ]
+      },
+      {
+        "title": "Communication externe et marque employeur",
+        "desc": "Réputation, attractivité et cohérence.",
+        "estimated": 10,
+        "body": "<p>Aligner promesse externe et réalité interne.</p>",
+        "q": "La marque employeur valorise…",
+        "opts": [
+          "L’attractivité comme employeur",
+          "Le taux d’amortissement",
+          "Le code NAF"
+        ],
+        "a": 0,
+        "ex": "Recrutement et rétention.",
+        "written": [
+          {
+            "prompt": "Risque d’incohérence.",
+            "solution": "Perte de crédibilité."
+          }
+        ]
+      }
+    ],
+    "Économie": [
+      {
+        "title": "État providence / État gendarme",
+        "desc": "Évolution des fonctions de l’État.",
+        "estimated": 10,
+        "body": "<p>Régalien (sécurité, justice, défense) vs intervention économique et sociale.</p>",
+        "q": "L’État gendarme se concentre sur…",
+        "opts": [
+          "Fonctions régaliennes",
+          "La redistribution massive",
+          "La gestion des PME"
+        ],
+        "a": 0,
+        "ex": "Socle libéral.",
+        "written": [
+          {
+            "prompt": "Rôle de l’État providence.",
+            "solution": "Protection sociale et cohésion."
+          }
+        ]
+      },
+      {
+        "title": "Politiques économiques",
+        "desc": "Conjoncturelles (budgétaire, monétaire) et structurelles.",
+        "estimated": 10,
+        "body": "<p>Soutenir la demande ou améliorer l’offre et la compétitivité.</p>",
+        "q": "La politique monétaire de la zone euro relève…",
+        "opts": [
+          "De la BCE",
+          "Du Parlement",
+          "De l’URSSAF"
+        ],
+        "a": 0,
+        "ex": "Banque centrale européenne.",
+        "written": [
+          {
+            "prompt": "Limite d’une relance isolée.",
+            "solution": "Fuite vers les importations."
+          }
+        ]
+      },
+      {
+        "title": "Chômage et emploi",
+        "desc": "Chômage conjoncturel, structurel et politiques actives/passives.",
+        "estimated": 10,
+        "body": "<p>Formation, alternance, indemnisation et flexicurité.</p>",
+        "q": "Politique active de l’emploi :",
+        "opts": [
+          "Formation et accompagnement",
+          "Uniquement l’allocation",
+          "Hausse de TVA"
+        ],
+        "a": 0,
+        "ex": "Retour à l’emploi.",
+        "written": [
+          {
+            "prompt": "Chômage structurel.",
+            "solution": "Inadéquation des qualifications."
+          }
+        ]
+      },
+      {
+        "title": "Les échanges internationaux et la mondialisation",
+        "desc": "Avantages comparatifs, chaînes de valeur, firmes multinationales.",
+        "estimated": 10,
+        "body": "<p>Spécialisation et division internationale des processus productifs.</p>",
+        "q": "L’avantage comparatif repose sur…",
+        "opts": [
+          "Les coûts d’opportunité relatifs",
+          "L’interdiction d’importer",
+          "Un taux fixe"
+        ],
+        "a": 0,
+        "ex": "Principe de Ricardo.",
+        "written": [
+          {
+            "prompt": "Enjeu logistique.",
+            "solution": "Dépendance et résilience."
+          }
+        ]
+      },
+      {
+        "title": "Limites de la mondialisation",
+        "desc": "Inégalités, délocalisations, externalités écologiques.",
+        "estimated": 10,
+        "body": "<p>Régulation sociale, fiscale et environnementale.</p>",
+        "q": "Externalité négative :",
+        "opts": [
+          "Coût subi sans prix de marché",
+          "Bénéfice net",
+          "Subvention"
+        ],
+        "a": 0,
+        "ex": "Pollution, congestion.",
+        "written": [
+          {
+            "prompt": "Outil de régulation.",
+            "solution": "Taxe carbone ou normes."
+          }
+        ]
+      },
+      {
+        "title": "Les défaillances du marché",
+        "desc": "Biens collectifs, asymétries d’information, externalités.",
+        "estimated": 10,
+        "body": "<p>Justifie l’intervention publique pour corriger l’allocation.</p>",
+        "q": "Bien non rival et non excluable :",
+        "opts": [
+          "Bien collectif",
+          "Bien privé",
+          "Actif financier"
+        ],
+        "a": 0,
+        "ex": "Éclairage public.",
+        "written": [
+          {
+            "prompt": "Asymétrie d’information.",
+            "solution": "Qualité cachée."
+          }
+        ]
+      },
+      {
+        "title": "Le rôle de l’État dans les politiques économiques",
+        "desc": "Souveraineté, régulation, investissement et dette.",
+        "estimated": 10,
+        "body": "<p>Arbitrage entre efficacité, équité et soutenabilité budgétaire.</p>",
+        "q": "La souveraineté économique vise…",
+        "opts": [
+          "Réduire les dépendances critiques",
+          "Fermer toutes les frontières",
+          "Supprimer l’euro"
+        ],
+        "a": 0,
+        "ex": "Autonomie stratégique.",
+        "written": [
+          {
+            "prompt": "Contrainte budgétaire.",
+            "solution": "Charge de la dette."
+          }
+        ]
+      }
+    ],
+    "Droit": [
+      {
+        "title": "Comment argumenter",
+        "desc": "Qualification juridique, syllogisme et preuve.",
+        "estimated": 9,
+        "body": "<p>Structurer une démonstration juridique rigoureuse.</p>",
+        "q": "Première étape d’un cas pratique :",
+        "opts": [
+          "Qualifier juridiquement les faits",
+          "Rédiger l’appel",
+          "Calculer la TVA"
+        ],
+        "a": 0,
+        "ex": "Identifier le régime applicable.",
+        "written": [
+          {
+            "prompt": "Rôle de la jurisprudence.",
+            "solution": "Préciser le sens de la règle."
+          }
+        ]
+      },
+      {
+        "title": "Responsabilité civile",
+        "desc": "Fait générateur, dommage, lien de causalité, réparation.",
+        "estimated": 10,
+        "body": "<p>Contractuelle ou extracontractuelle : réparer, non punir.</p>",
+        "q": "Finalité de la responsabilité civile :",
+        "opts": [
+          "Réparer le dommage",
+          "Punir l’auteur",
+          "Lever un impôt"
+        ],
+        "a": 0,
+        "ex": "Dommages-intérêts.",
+        "written": [
+          {
+            "prompt": "Trois conditions cumulatives.",
+            "solution": "Fait générateur, dommage, lien de causalité."
+          }
+        ]
+      },
+      {
+        "title": "Responsabilité civile particulière",
+        "desc": "Du fait d’autrui, du fait des choses, produits défectueux.",
+        "estimated": 10,
+        "body": "<p>Régimes spéciaux facilitant l’indemnisation de la victime.</p>",
+        "q": "Exemple de responsabilité du fait d’autrui :",
+        "opts": [
+          "Parents du fait de leur enfant",
+          "Vente d’un timbre",
+          "Déclaration de TVA"
+        ],
+        "a": 0,
+        "ex": "Présomption de responsabilité.",
+        "written": [
+          {
+            "prompt": "Intérêt pour la victime.",
+            "solution": "Alléger la preuve de la faute."
+          }
+        ]
+      },
+      {
+        "title": "Moyens d’exonération",
+        "desc": "Force majeure, fait d’un tiers, faute de la victime.",
+        "estimated": 9,
+        "body": "<p>Exonération totale ou partielle selon les conditions.</p>",
+        "q": "Critères de la force majeure :",
+        "opts": [
+          "Extériorité, imprévisibilité, irrésistibilité",
+          "Rentabilité, marge, BFR",
+          "Rapidité, coût, délai"
+        ],
+        "a": 0,
+        "ex": "Événement insurmontable.",
+        "written": [
+          {
+            "prompt": "Effet d’une faute légère de la victime.",
+            "solution": "Exonération partielle."
+          }
+        ]
+      },
+      {
+        "title": "Dommage",
+        "desc": "Matériel, moral, corporel ; certain, direct, légitime.",
+        "estimated": 9,
+        "body": "<p>Évaluation du préjudice réparable.</p>",
+        "q": "Un dommage réparable doit être…",
+        "opts": [
+          "Certain, direct et légitime",
+          "Hypothétique",
+          "Ancien de 50 ans"
+        ],
+        "a": 0,
+        "ex": "Conditions du préjudice.",
+        "written": [
+          {
+            "prompt": "Dommage moral.",
+            "solution": "Atteinte à l’honneur ou souffrance."
+          }
+        ]
+      },
+      {
+        "title": "Types de contrats",
+        "desc": "Synallagmatique/unilatéral, à titre onéreux/gratuit, adhésion.",
+        "estimated": 9,
+        "body": "<p>Classification selon les obligations et la négociation.</p>",
+        "q": "Contrat synallagmatique :",
+        "opts": [
+          "Obligations réciproques",
+          "Un seul engagé",
+          "Toujours gratuit"
+        ],
+        "a": 0,
+        "ex": "Ex. : contrat de vente.",
+        "written": [
+          {
+            "prompt": "Contrat d’adhésion.",
+            "solution": "Conditions générales imposées."
+          }
+        ]
+      },
+      {
+        "title": "Contrat de consommation",
+        "desc": "Protection du consommateur, clauses abusives, rétractation.",
+        "estimated": 10,
+        "body": "<p>Règle d’ordre public face au professionnel.</p>",
+        "q": "Délai légal de rétractation (vente à distance) :",
+        "opts": [
+          "14 jours",
+          "24 heures",
+          "6 mois"
+        ],
+        "a": 0,
+        "ex": "À compter de la réception.",
+        "written": [
+          {
+            "prompt": "Clause abusive.",
+            "solution": "Réputée non écrite."
+          }
+        ]
+      },
+      {
+        "title": "Droit du travail",
+        "desc": "Contrat de travail, subordination, exécution et rupture.",
+        "estimated": 10,
+        "body": "<p>Prestation, rémunération, lien de subordination juridique.</p>",
+        "q": "Critère du contrat de travail :",
+        "opts": [
+          "Lien de subordination",
+          "Facture commerciale",
+          "Partage des bénéfices"
+        ],
+        "a": 0,
+        "ex": "Direction, contrôle, sanction.",
+        "written": [
+          {
+            "prompt": "Différence CDI / CDD.",
+            "solution": "Durée indéterminée vs cas stricts."
+          }
+        ]
+      }
+    ]
+  }
+};
+
+/* ===== ÉTAT & STOCKAGE ===== */
+const store = {
+  read(k, fallback) {
+    try { const v = JSON.parse(localStorage.getItem('stmg_v61_' + k)); return v == null ? fallback : v; }
+    catch { return fallback; }
+  },
+  write(k, v) {
+    try { localStorage.setItem('stmg_v61_' + k, JSON.stringify(v)); } catch {}
+  }
+};
+
+let year = 'Première', subject = 'Management', chapterFilter = 'all', current = null, qIdx = 0, qScore = 0;
+let completed = new Set(store.read('completed', []));
+let timerHandle = null, exerciseStartedAt = 0;
+
+function toggleMobileNav() {
+  const nav = document.querySelector('header nav');
+  const btn = document.querySelector('.burger-btn');
+  const open = nav.classList.toggle('open');
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+
+function syncNavigation() {
+  let page = (location.hash || '#page-bulletin').replace('#page-', '');
+  if (!document.getElementById('page-' + page)) page = 'bulletin';
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + page));
+  document.querySelectorAll('nav .navlink').forEach(a => a.classList.toggle('active', a.dataset.page === page));
+  if (page === 'dashboard') refreshDashboard();
+  if (page === 'atelier') renderAtelier();
+  if (page === 'bulletin') renderBulletinAnalysis();
+}
+window.addEventListener('hashchange', () => {
+  document.querySelector('header nav')?.classList.remove('open');
+  syncNavigation();
+});
+
+/* ===== RÉVISIONS ===== */
+function renderSubjects() {
+  const box = document.getElementById('subjectList');
+  box.innerHTML = '';
+  Object.keys(data[year]).forEach(s => {
+    const b = document.createElement('button');
+    const c = data[year][s].length;
+    b.innerHTML = `${s}<small>${c} chapitre${c > 1 ? 's' : ''}</small>`;
+    b.className = s === subject ? 'active' : '';
+    b.onclick = () => { subject = s; renderSubjects(); renderChapters(); backToChapters(); };
+    box.appendChild(b);
+  });
+}
+function setYear(y) {
+  year = y;
+  subject = Object.keys(data[y])[0];
+  document.getElementById('prem').classList.toggle('selected', y === 'Première');
+  document.getElementById('term').classList.toggle('selected', y === 'Terminale');
+  document.getElementById('levelTag').textContent = y.toUpperCase() + ' STMG';
+  renderSubjects(); renderChapters(); backToChapters();
+}
+function setChapterFilter(f, btn) {
+  chapterFilter = f;
+  document.querySelectorAll('#page-revision .filter-pill').forEach(p => p.classList.toggle('active', p === btn));
+  renderChapters();
+}
+function renderChapters() {
+  document.getElementById('subjectTitle').textContent = subject;
+  const q = (document.getElementById('chapterSearch')?.value || '').trim().toLowerCase();
+  const list = (data[year][subject] || []).map((c, idx) => ({ c, idx })).filter(({ c }) => {
+    const done = completed.has(`${year}|${subject}|${c.title}`);
+    if (chapterFilter === 'done' && !done) return false;
+    if (chapterFilter === 'todo' && done) return false;
+    if (chapterFilter === 'compta' && !/comptabilit|tva|seuil/i.test(c.title + c.desc)) return false;
+    return !q || (c.title + c.desc).toLowerCase().includes(q);
+  });
+  document.getElementById('subText').textContent = `${list.length} chapitre(s) affiché(s).`;
+  const box = document.getElementById('chapters');
+  box.innerHTML = list.map(({ c, idx }) => {
+    const done = completed.has(`${year}|${subject}|${c.title}`);
+    return `<article class="chapter-card ${done ? 'is-done' : ''}">
+      <div>
+        <div class="chapter-meta"><span class="tag ${done ? 'tag-success' : ''}">${done ? '✓ VALIDÉ' : 'CHAPITRE ' + (idx + 1)}</span><span class="muted small">~${c.estimated || 8} min</span></div>
+        <h3>${c.title}</h3><p>${c.desc}</p>
+      </div>
+      <button class="btn-secondary" onclick="openLesson(${idx})" style="align-self:flex-start">${done ? 'Revoir →' : 'Ouvrir →'}</button>
+    </article>`;
+  }).join('');
+  const total = Object.values(data[year]).flat().length;
+  const doneCount = [...completed].filter(k => k.startsWith(year + '|')).length;
+  document.getElementById('progressBar').style.width = (total ? doneCount / total * 100 : 0) + '%';
+  document.getElementById('progressText').textContent = `${doneCount} / ${total} chapitre(s) validé(s)`;
+}
+function openLesson(i) {
+  current = data[year][subject][i];
+  qIdx = 0; qScore = 0;
+  exerciseStartedAt = Date.now();
+  if (timerHandle) clearInterval(timerHandle);
+  timerHandle = setInterval(() => {
+    const s = Math.floor((Date.now() - exerciseStartedAt) / 1000);
+    document.getElementById('exerciseTime').textContent = `⏱ ${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  }, 1000);
+  document.getElementById('chapterView').style.display = 'none';
+  document.getElementById('lessonView').classList.add('active');
+  document.getElementById('lessonSubject').textContent = `${subject} · ${year}`;
+  document.getElementById('lessonTitle').textContent = current.title;
+  document.getElementById('lessonContent').innerHTML = current.body;
+  renderQ();
+  document.getElementById('writtenExercises').innerHTML = (current.written || []).map((w, idx) => `
+    <div class="written-task">
+      <p style="margin:0 0 6px"><strong>Exercice ${idx + 1} :</strong> ${w.prompt}</p>
+      <textarea placeholder="Rédige ta réponse…"></textarea>
+      <button class="btn-secondary" type="button" onclick="document.getElementById('sol-${idx}').classList.toggle('show')">Afficher le corrigé</button>
+      <div class="solution-box" id="sol-${idx}">${w.solution}</div>
+    </div>
+  `).join('');
+}
+function renderQ() {
+  document.getElementById('quiz').innerHTML = `<p class="question-text">${current.q}</p><div class="answers-list">${current.opts.map((o, n) => `<label><input type="radio" name="ans" value="${n}"><span>${o}</span></label>`).join('')}</div>`;
+  document.getElementById('feedback').textContent = '';
+  document.getElementById('checkBtn').style.display = 'inline-flex';
+}
+function checkAnswer() {
+  const sel = document.querySelector('input[name="ans"]:checked');
+  const fb = document.getElementById('feedback');
+  if (!sel) { fb.textContent = 'Choisis une réponse.'; fb.className = 'feedback wrong'; return; }
+  const ok = Number(sel.value) === current.a;
+  fb.textContent = (ok ? 'Exact. ' : 'À revoir. ') + current.ex;
+  fb.className = 'feedback ' + (ok ? 'correct' : 'wrong');
+  if (ok) { completed.add(`${year}|${subject}|${current.title}`); store.write('completed', [...completed]); renderChapters(); }
+}
+function backToChapters() {
+  if (exerciseStartedAt) {
+    store.write('studyMinutes', store.read('studyMinutes', 0) + Math.max(1, Math.round((Date.now() - exerciseStartedAt) / 60000)));
+    exerciseStartedAt = 0;
+  }
+  if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+  document.getElementById('chapterView').style.display = 'block';
+  document.getElementById('lessonView').classList.remove('active');
+  refreshDashboard();
+}
+
+/* ===== ANALYSEUR DE BULLETIN STMG ===== */
+const PREM_SUBJECTS = [
+  { id: 'sdgn_si', label: 'SI & Processus', coef: 3, page: 'SDGN' },
+  { id: 'mgmt_perf', label: 'Performance globale', coef: 3, page: 'Management' },
+  { id: 'sdgn', label: 'SDGN', coef: 4, page: 'Sciences de gestion et numérique' },
+  { id: 'mgmt', label: 'Management', coef: 4, page: 'Management' },
+  { id: 'droit_eco', label: 'Droit & Économie', coef: 4, page: 'Droit' }
+];
+
+const TERM_COMMON_SUBJECTS = [
+  { id: 'sdgn_si', label: 'SI & Processus', coef: 3, page: 'SDGN' },
+  { id: 'eco_pol', label: 'Politiques éco', coef: 4, page: 'Économie' },
+  { id: 'msgn', label: 'MSGN', coef: 6, page: 'Management' },
+  { id: 'droit_eco', label: 'Droit & Économie', coef: 6, page: 'Droit' }
+];
+
+const TERM_SPECS = {
+  GF: { id: 'spec_gf', label: 'Spécialité Gestion-Finance (GF)', coef: 6, page: 'Gestion-finance' },
+  Mercatique: { id: 'spec_merca', label: 'Spécialité Mercatique', coef: 6, page: 'Mercatique' },
+  RHC: { id: 'spec_rhc', label: 'Spécialité RHC', coef: 6, page: 'Ressources humaines et communication' }
+};
+
+let bulletinState = store.read('bulletin', {
+  mode: 'premiere',
+  termSpec: 'GF',
+  premPremAvg: '',
+  premPremMath: '',
+  grades: {}
+});
+
+function buildGradeRows(containerId, rows, prefix) {
+  const box = document.getElementById(containerId);
+  box.innerHTML = rows.map(r => {
+    const key = prefix + '_' + r.id;
+    const val = bulletinState.grades[key] ?? '';
+    return `<div class="grade-row">
+      <strong>${r.label}</strong>
+      <input type="number" min="0" max="20" step="0.1" data-bkey="${key}" value="${val}" placeholder="/20" oninput="onGradeInput(this)">
+      <span class="coef-pill">Coef ${r.coef}</span>
+      <span class="status-dot muted" id="st_${key}">—</span>
+    </div>`;
+  }).join('');
+}
+
+function renderBulletinForms() {
+  buildGradeRows('premRows', PREM_SUBJECTS, 'prem');
+  const specObj = TERM_SPECS[bulletinState.termSpec] || TERM_SPECS.GF;
+  buildGradeRows('termRows', [...TERM_COMMON_SUBJECTS, specObj], 'term');
+  document.getElementById('termSpecSelect').value = bulletinState.termSpec || 'GF';
+  document.getElementById('termPremAvg').value = bulletinState.premPremAvg || '';
+  document.getElementById('termPremMath').value = bulletinState.premPremMath || '';
+  const isPrem = bulletinState.mode === 'premiere';
+  document.getElementById('btnModePrem').classList.toggle('active', isPrem);
+  document.getElementById('btnModeTerm').classList.toggle('active', !isPrem);
+  document.getElementById('bulletinPremForm').style.display = isPrem ? 'block' : 'none';
+  document.getElementById('bulletinTermForm').style.display = isPrem ? 'none' : 'block';
+  renderBulletinAnalysis();
+}
+
+function setBulletinMode(mode) {
+  bulletinState.mode = mode;
+  store.write('bulletin', bulletinState);
+  renderBulletinForms();
+}
+
+function setTermSpecialty(spec) {
+  bulletinState.termSpec = spec;
+  store.write('bulletin', bulletinState);
+  renderBulletinForms();
+}
+
+function onGradeInput(input) {
+  const k = input.dataset.bkey;
+  const v = input.value;
+  if (v === '') delete bulletinState.grades[k];
+  else {
+    const num = Math.max(0, Math.min(20, Number(v)));
+    bulletinState.grades[k] = Number.isNaN(num) ? '' : num;
+  }
+  bulletinState.premPremAvg = document.getElementById('termPremAvg')?.value || '';
+  bulletinState.premPremMath = document.getElementById('termPremMath')?.value || '';
+  store.write('bulletin', bulletinState);
+  renderBulletinAnalysis();
+}
+
+function fillDemoBulletin() {
+  if (bulletinState.mode === 'premiere') {
+    bulletinState.grades = {
+      ...bulletinState.grades,
+      prem_math: 12.5, prem_fr: 13.0, prem_sdgn: 15.0, prem_mgmt: 14.5, prem_droit_eco: 13.5
+    };
+  } else {
+    bulletinState.premPremAvg = '13.5';
+    bulletinState.premPremMath = '12.5';
+    bulletinState.grades = {
+      ...bulletinState.grades,
+      term_math: 11.5, term_philo: 12.0, term_msgn: 14.5, term_droit_eco: 13.5,
+      [TERM_SPECS[bulletinState.termSpec].id]: 15.5
+    };
+  }
+  store.write('bulletin', bulletinState);
+  renderBulletinForms();
+}
+
+function resetBulletin() {
+  bulletinState.grades = {};
+  bulletinState.premPremAvg = '';
+  bulletinState.premPremMath = '';
+  store.write('bulletin', bulletinState);
+  renderBulletinForms();
+}
+
+function renderBulletinAnalysis() {
+  const isPrem = bulletinState.mode === 'premiere';
+  const specObj = TERM_SPECS[bulletinState.termSpec] || TERM_SPECS.GF;
+  const defs = isPrem ? PREM_SUBJECTS : [...TERM_COMMON_SUBJECTS, specObj];
+  const prefix = isPrem ? 'prem' : 'term';
+
+  let sumWeighted = 0, sumCoef = 0;
+  const entries = defs.map(d => {
+    const key = prefix + '_' + d.id;
+    const raw = bulletinState.grades[key];
+    const has = typeof raw === 'number' && !Number.isNaN(raw);
+    const stEl = document.getElementById('st_' + key);
+    if (stEl) {
+      if (!has) { stEl.textContent = '—'; stEl.style.color = 'var(--muted)'; }
+      else if (raw >= 14) { stEl.textContent = 'Solide'; stEl.style.color = 'var(--success)'; }
+      else if (raw >= 10) { stEl.textContent = 'Correct'; stEl.style.color = 'var(--royal)'; }
+      else { stEl.textContent = 'Fragile'; stEl.style.color = 'var(--danger)'; }
+    }
+    if (has) { sumWeighted += raw * d.coef; sumCoef += d.coef; }
+    return { ...d, key, value: has ? raw : null };
+  });
+
+  const avgEl = document.getElementById('bulletinAvg');
+  const mentionEl = document.getElementById('bulletinMention');
+  const subEl = document.getElementById('bulletinSubInfo');
+  if (sumCoef > 0) {
+    const avg = sumWeighted / sumCoef;
+    avgEl.textContent = avg.toFixed(2) + ' / 20';
+    let mention = 'Sans mention';
+    if (avg >= 16) mention = 'Mention Très Bien';
+    else if (avg >= 14) mention = 'Mention Bien';
+    else if (avg >= 12) mention = 'Mention Assez Bien';
+    mentionEl.textContent = mention;
+    subEl.textContent = `Pondération sur ${sumCoef} coefs · ${entries.filter(e => e.value !== null).length}/${entries.length} matières saisies.`;
+  } else {
+    avgEl.textContent = '— / 20';
+    mentionEl.textContent = '—';
+    subEl.textContent = 'Renseigne au moins une note pour lancer l’analyse.';
+  }
+
+  document.getElementById('bulletinChart').innerHTML = entries.map(e => {
+    const v = e.value ?? 0;
+    const pct = Math.max(0, Math.min(100, v * 5));
+    const color = e.value == null ? '#cbd5e1' : (v >= 14 ? 'var(--success)' : (v >= 10 ? 'var(--royal)' : 'var(--mandarin)'));
+    return `<div class="bar-row">
+      <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${e.label.replace('Spécialité ', '')}</span>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:${pct}%;background:${color}"></div>
+        <span class="bar-marker-10"></span>
+        <span class="bar-marker-14"></span>
+      </div>
+      <strong>${e.value == null ? '—' : v.toFixed(1)}</strong>
+    </div>`;
+  }).join('');
+
+  const filled = entries.filter(e => e.value !== null);
+  const strengthsBox = document.getElementById('bulletinStrengths');
+  if (!filled.length) {
+    strengthsBox.innerHTML = '<p class="muted small" style="margin:0">Aucune note saisie pour le moment.</p>';
+  } else {
+    const sorted = [...filled].sort((a, b) => b.value - a.value);
+    const best = sorted[0];
+    const weakest = sorted[sorted.length - 1];
+    strengthsBox.innerHTML = `
+      <p style="margin:0 0 8px"><span class="tag tag-success">POINT FORT</span> <strong>${best.label}</strong> (${best.value.toFixed(1)}/20)</p>
+      <p style="margin:0 0 10px"><span class="tag tag-orange">À CONSOLIDER</span> <strong>${weakest.label}</strong> (${weakest.value.toFixed(1)}/20)</p>
+      <button type="button" class="btn-secondary" style="font-size:12.5px;padding:7px 12px" onclick="jumpToRevision('${weakest.page}')">Réviser ${weakest.label} →</button>
+    `;
+  }
+
+  const recoTitle = document.getElementById('bulletinRecoTitle');
+  const recoBox = document.getElementById('bulletinReco');
+  if (isPrem) {
+    recoTitle.textContent = 'Piste de spécialité Terminale';
+    const sdgn = bulletinState.grades.prem_sdgn ?? 12;
+    const mgmt = bulletinState.grades.prem_mgmt ?? 12;
+    const math = bulletinState.grades.prem_math ?? 12;
+    const fr = bulletinState.grades.prem_fr ?? 12;
+    let rec = '<strong>Mercatique</strong> (profil commercial &amp; stratégique)';
+    if (sdgn >= math + 1.5 && sdgn >= 12) rec = '<strong>Gestion-Finance (GF)</strong> (rigueur chiffrée &amp; pilotage)';
+    else if (fr >= math + 1.5 && mgmt >= 12) rec = '<strong>RHC</strong> (expression, organisation &amp; relations humaines)';
+    recoBox.innerHTML = `<p style="margin:0 0 8px">Repère indicatif : ${rec}.</p><p class="muted small" style="margin:0">Croise toujours tes notes avec ton projet et l’avis de l’équipe pédagogique.</p>`;
+  } else {
+    recoTitle.textContent = 'Compatibilité Parcoursup (repères)';
+    const avg = sumCoef ? sumWeighted / sumCoef : 12;
+    const premMath = Number(bulletinState.premPremMath) || (bulletinState.grades.term_math ?? 11);
+    const ectScore = Math.min(95, Math.max(20, Math.round(avg * 4.2 + premMath * 1.6)));
+    const geaScore = Math.min(96, Math.max(30, Math.round(avg * 5.2)));
+    const btsScore = Math.min(98, Math.max(45, Math.round(avg * 4.6 + 22)));
+    const licScore = Math.min(95, Math.max(35, Math.round(avg * 4.9 + 8)));
+    const gauges = [
+      ['CPGE ECT (exigeante)', ectScore],
+      ['BUT GEA (encadré)', geaScore],
+      ['BTS MCO / NDRC / CI', btsScore],
+      ['Licences Éco-Gestion / Droit', licScore]
+    ];
+    recoBox.innerHTML = gauges.map(([lbl, sc]) => `
+      <div class="gauge-row">
+        <div class="gauge-head"><span>${lbl}</span><span>${sc}%</span></div>
+        <div class="gauge-track"><div class="gauge-fill" style="width:${sc}%"></div></div>
+      </div>
+    `).join('') + `<p class="muted small" style="margin:8px 0 0">Estimation indicative (moyenne Terminale + rappel Première : ${bulletinState.premPremAvg || 'non saisi'}/20, maths 1re : ${bulletinState.premPremMath || 'non saisi'}/20).</p>`;
+  }
+}
+
+function jumpToRevision(pageSub) {
+  const targetYear = bulletinState.mode === 'premiere' ? 'Première' : 'Terminale';
+  setYear(targetYear);
+  if (data[targetYear][pageSub]) { subject = pageSub; renderSubjects(); renderChapters(); }
+  location.hash = '#page-revision';
+}
+
+/* ===== EXAMENS BLANCS ===== */
+const mockBank = {
+  management: { name: 'Management · MSGN', title: 'Diagnostic stratégique', questions: [['SWOT croise :', ['Interne & externe', 'TVA & bilan', 'Salaires'], 0, 'Forces/faiblesses et opportunités/menaces.'], ['Différenciation :', ['Offre distincte', 'Prix bas', 'Zéro pub'], 0, 'Créer un écart perçu.'], ['Ressource immatérielle :', ['Réputation', 'Entrepôt', 'Camion'], 0, 'Actif non physique.'], ['Croissance externe :', ['Rachat', 'Épargne', 'Stock'], 0, 'Fusion/acquisition.'], ['Partie prenante :', ['Client / salarié', 'Facture', 'Article'], 0, 'Acteur concerné.']] },
+  droit: { name: 'Droit', title: 'Contrat & responsabilité', questions: [['Contrat :', ['Accord de volontés', 'Publicité', 'Décret'], 0, 'Crée des obligations.'], ['Consentement :', ['Libre et éclairé', 'Oral oblig.', 'Notarié'], 0, 'Sans vice.'], ['Responsabilité civile :', ['Réparer', 'Punir', 'Taxer'], 0, 'Réparation du dommage.'], ['3 conditions :', ['Fait, dommage, lien', 'CA, TVA, stock', 'Prix, délai, lieu'], 0, 'Responsabilité délictuelle.'], ['Clause abusive :', ['Réputée non écrite', 'Toujours valide', 'Bonus'], 0, 'Déséquilibre significatif.']] },
+  finance: { name: 'Gestion-finance', title: 'TVA & finance', questions: [['TVA collectée :', ['Dette État', 'Produit', 'Charge'], 0, 'Collectée pour l’État.'], ['1 000 € HT à 20 % :', ['200 €', '100 €', '1 200 €'], 0, '1 000 × 0,20.'], ['Compte 401 :', ['Fournisseurs', 'Clients', 'Banque'], 0, 'Dettes fournisseurs.'], ['VNC :', ['VO − amortissements', 'CA − charges', 'Actif + passif'], 0, 'Valeur nette comptable.'], ['Seuil rentabilité :', ['Résultat nul', 'CA nul', 'TVA nulle'], 0, 'Couvre les charges.']] }
+};
+let activeMock = null, mockTick = null, mockStart = 0;
+function startMock(k) {
+  activeMock = mockBank[k]; mockStart = Date.now();
+  document.getElementById('mockSubject').textContent = activeMock.name;
+  document.getElementById('mockTitle').textContent = activeMock.title;
+  document.getElementById('mockResult').innerHTML = '';
+  document.getElementById('mockSubmit').style.display = 'inline-flex';
+  document.getElementById('mockQuestions').innerHTML = activeMock.questions.map((q, i) => `<div class="mock-question"><strong>${i + 1}. ${q[0]}</strong>${q[1].map((o, j) => `<label><input type="radio" name="m${i}" value="${j}"><span>${o}</span></label>`).join('')}</div>`).join('');
+  document.getElementById('mockRunner').style.display = 'block';
+  let rem = 25 * 60; clearInterval(mockTick);
+  mockTick = setInterval(() => {
+    document.getElementById('mockClock').textContent = `${String(Math.floor(rem / 60)).padStart(2, '0')}:${String(rem % 60).padStart(2, '0')}`;
+    if (rem-- <= 0) submitMock();
+  }, 1000);
+}
+function submitMock() {
+  if (!activeMock) return; clearInterval(mockTick);
+  let score = 0;
+  activeMock.questions.forEach((q, i) => { const c = document.querySelector(`input[name="m${i}"]:checked`); if (c && Number(c.value) === q[2]) score++; });
+  const note = score * 4, mins = Math.max(1, Math.round((Date.now() - mockStart) / 60000));
+  document.getElementById('mockResult').innerHTML = `<div class="definition"><strong>Note : ${note} / 20</strong> (${score}/5 · ${mins} min)</div>`;
+  document.getElementById('mockSubmit').style.display = 'none';
+  const hist = store.read('exams', []);
+  hist.unshift({ subject: activeMock.name, title: activeMock.title, score: note, date: new Date().toLocaleDateString('fr-FR'), minutes: mins });
+  store.write('exams', hist.slice(0, 30));
+  refreshDashboard();
+}
+
+/* ===== ATELIER 4D ===== */
+const ATELIER_SCENARIOS = {
+  utilitaire: { label: 'Utilitaire', context: 'Acquisition d’un utilitaire pour livraisons locales.', metrics: [['Seuil', '1 200 courses', 'MCV 25 €'], ['CAPEX', '24 000 € HT', '4 ans'], ['TVA', '4 800 €', 'Déductible'], ['Cadre', 'Contrat', 'RC & preuve']], steps: ['Hausse de demande et seuil de rentabilité.', 'Immobilisation classe 2 et amortissement linéaire.', 'TVA récupérable sous conditions en régime réel.', 'Contrat de transport, preuve et assurance.'] },
+  boutique: { label: 'Boutique en ligne', context: 'Lancement d’un site e-commerce artisanal.', metrics: [['Seuil', '320 paniers', 'MCV 25 €'], ['CAPEX', '6 000 € HT', '3 ans'], ['TVA', '1 200 €', 'Repère'], ['Cadre', 'CGV & RGPD', 'Rétractation']], steps: ['Concurrence élargie et différenciation.', 'Actifs incorporels et suivi du BFR.', 'TVA collectée vs déductible sur outils.', 'Information précontractuelle et données.'] },
+  atelier: { label: 'Équipement atelier', context: 'Remplacement d’une machine industrielle.', metrics: [['Gain', '+18 % cadence', 'Rebuts -12%'], ['CAPEX', '45 000 € HT', '5 ans'], ['TVA', '9 000 €', 'Repère'], ['Cadre', 'Sécurité', 'Obligations']], steps: ['Croissance intensive par productivité.', 'Structure financière et capacité d’emprunt.', 'Amortissements et pilotage fiscal.', 'Sécurité des opérateurs et maintenance.'] }
+};
+let atelierKey = 'utilitaire', atelierStep = 0;
+function renderAtelier() {
+  const sc = ATELIER_SCENARIOS[atelierKey];
+  document.getElementById('atelierTitle').textContent = sc.label;
+  document.getElementById('atelierContext').textContent = sc.context;
+  document.getElementById('atelierScenarios').innerHTML = Object.entries(ATELIER_SCENARIOS).map(([k, v]) => `<button type="button" class="filter-pill ${k === atelierKey ? 'active' : ''}" onclick="atelierKey='${k}';atelierStep=0;renderAtelier()">${v.label}</button>`).join('');
+  document.getElementById('atelierMetrics').innerHTML = sc.metrics.map(([l, v, s]) => `<div class="atelier-metric"><span class="muted small">${l}</span><strong style="display:block;font-size:19px">${v}</strong><small class="muted small">${s}</small></div>`).join('');
+  document.querySelectorAll('.atelier-step-btn').forEach((b, i) => b.classList.toggle('active', i === atelierStep));
+  document.getElementById('atelierStepPanel').innerHTML = `<p style="margin:0">${sc.steps[atelierStep]}</p>`;
+  document.getElementById('atelierSynthesis').innerHTML = `<table class="atelier-synth-table"><thead><tr><th>Dimension</th><th>Analyse</th></tr></thead><tbody>${sc.steps.map((s, i) => `<tr><td><strong>Étape ${i + 1}</strong></td><td>${s}</td></tr>`).join('')}</tbody></table>`;
+}
+function setAtelierStep(i) { atelierStep = i; renderAtelier(); }
+
+/* ===== GRAND ORAL & CALCULATRICE ===== */
+let goTotal = 20 * 60, goRem = 20 * 60, goTick = null;
+function renderGo() { document.getElementById('goClock').textContent = `${String(Math.floor(goRem / 60)).padStart(2, '0')}:${String(goRem % 60).padStart(2, '0')}`; document.getElementById('goClock').classList.toggle('warning', goRem <= 60); }
+function setGoPhase(m, lbl, btn) { clearInterval(goTick); goTick = null; document.getElementById('goStartBtn').textContent = 'Démarrer'; goTotal = goRem = m * 60; document.getElementById('goPhaseLabel').textContent = lbl; document.querySelectorAll('.go-phase-tabs .filter-pill').forEach(p => p.classList.toggle('active', p === btn)); renderGo(); }
+function toggleGoTimer() {
+  const b = document.getElementById('goStartBtn');
+  if (goTick) { clearInterval(goTick); goTick = null; b.textContent = 'Reprendre'; return; }
+  b.textContent = 'Pause';
+  goTick = setInterval(() => { if (goRem <= 0) { clearInterval(goTick); goTick = null; b.textContent = 'Terminé'; return; } goRem--; renderGo(); }, 1000);
+}
+function resetGoTimer() { clearInterval(goTick); goTick = null; goRem = goTotal; document.getElementById('goStartBtn').textContent = 'Démarrer'; renderGo(); }
+function saveGoData() { store.write('go', { q: document.getElementById('goQuestion').value, p: document.getElementById('goPlan').value }); }
+function updateGoScore() { const c = [...document.querySelectorAll('#goChecklist input')]; const n = c.filter(x => x.checked).length; document.getElementById('goScoreBox').innerHTML = `Score d’auto-évaluation : <strong>${n} / ${c.length}</strong>`; store.write('go_chk', c.map(x => x.checked)); }
+
+let calcExpr = '';
+function toggleCalc() { document.getElementById('calcWidget').classList.toggle('open'); }
+function calcClear() { calcExpr = ''; document.getElementById('calcDisplay').value = '0'; }
+function calcInput(v) { calcExpr += v; document.getElementById('calcDisplay').value = calcExpr; }
+function calcEval() { try { const r = Function('"use strict";return (' + calcExpr.replace(/[^0-9+\-*/().]/g, '') + ')')(); calcExpr = String(Number.isFinite(r) ? Math.round(r * 10000) / 10000 : 'Erreur'); document.getElementById('calcDisplay').value = calcExpr; } catch { calcClear(); } }
+
+/* ===== DASHBOARD & PROFIL ===== */
+function refreshDashboard() {
+  const exams = store.read('exams', []);
+  document.getElementById('dashExams').textContent = exams.length;
+  document.getElementById('dashBest').textContent = exams.length ? Math.max(...exams.map(e => e.score)) + ' / 20' : '—';
+  document.getElementById('dashChapters').textContent = completed.size;
+  document.getElementById('dashTime').textContent = store.read('studyMinutes', 0) + ' min';
+  document.getElementById('dashHistory').innerHTML = exams.length ? exams.map(e => `<div class="history-row"><span><strong>${e.subject}</strong> · ${e.title}</span><strong>${e.score}/20</strong></div>`).join('') : 'Aucun examen terminé pour le moment.';
+}
+function resetProgress() { completed.clear(); store.write('completed', []); store.write('exams', []); store.write('studyMinutes', 0); renderChapters(); refreshDashboard(); }
+function saveProfile(e) { e.preventDefault(); store.write('profile', { name: document.getElementById('profileName').value, level: document.getElementById('profileLevel').value, spec: document.getElementById('profileSpecialty').value }); document.getElementById('profileMessage').textContent = 'Profil enregistré.'; }
+
+/* INIT */
+renderSubjects(); renderChapters(); renderBulletinForms(); renderAtelier(); refreshDashboard(); syncNavigation();
+const savedGo = store.read('go', {});
+if (savedGo.q) document.getElementById('goQuestion').value = savedGo.q;
+if (savedGo.p) document.getElementById('goPlan').value = savedGo.p;
+const savedChk = store.read('go_chk', []);
+document.querySelectorAll('#goChecklist input').forEach((c, i) => { if (savedChk[i]) c.checked = true; });
+updateGoScore();
+const savedProf = store.read('profile', {});
+if (savedProf.name) document.getElementById('profileName').value = savedProf.name;
+if (savedProf.level) document.getElementById('profileLevel').value = savedProf.level;
+if (savedProf.spec) document.getElementById('profileSpecialty').value = savedProf.spec;
+</script>
+</body>
+</html>
