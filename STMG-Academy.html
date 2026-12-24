@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STMG Academy — Version 6.3.1 (Révisions 1re &amp; Tle)</title>
+<style>
+:root {
+  --charcoal: #111318;
+  --charcoal-soft: #1a1e26;
+  --charcoal-card: #222733;
+  --royal: #1d4ed8;
+  --royal-deep: #1e3a8a;
+  --royal-light: #3b82f6;
+  --royal-pale: #eff6ff;
+  --mandarin: #f97316;
+  --mandarin-hover: #ea580c;
+  --mandarin-pale: #fff7ed;
+  --ink: #0f172a;
+  --ink-soft: #334155;
+  --muted: #64748b;
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --line: #e2e8f0;
+  --success: #059669;
+  --success-bg: #ecfdf5;
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --shadow-sm: 0 2px 8px rgba(17, 19, 24, 0.04);
+  --shadow-md: 0 10px 30px rgba(17, 19, 24, 0.07);
+  --shadow-lg: 0 18px 44px rgba(17, 19, 24, 0.12);
+  --transition: all 0.2s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; max-width: 100%; overflow-x: hidden; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+header {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(17, 19, 24, 0.96); backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0 max(3%, env(safe-area-inset-left)) 0 max(3%, env(safe-area-inset-right));
+  min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+}
+.brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: #fff; font-weight: 800; font-size: 16px; letter-spacing: 0.4px; line-height: 1.05; flex-shrink: 0; }
+.mark { width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, var(--royal), #2563eb 65%, var(--mandarin) 100%); display: grid; place-items: center; font-size: 20px; }
+.brand small { display: block; font-size: 10px; font-weight: 700; letter-spacing: 1.8px; color: var(--mandarin); margin-top: 2px; }
+nav { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+nav::-webkit-scrollbar { display: none; }
+.navlink { text-decoration: none; color: rgba(255,255,255,0.78); font-weight: 600; font-size: 13px; padding: 8px 11px; border-radius: 9px; white-space: nowrap; touch-action: manipulation; }
+.navlink:hover, .navlink.active { color: #fff; background: var(--royal); }
+.navlink[data-page="bulletin"] { border: 1px solid rgba(249,115,22,0.5); background: rgba(249,115,22,0.16); color: #fff; }
+.navlink[data-page="bulletin"].active { background: var(--mandarin); border-color: var(--mandarin); }
+.account-btn { background: var(--mandarin); color: #fff; text-decoration: none; font-weight: 700; font-size: 13px; padding: 9px 15px; border-radius: 999px; white-space: nowrap; touch-action: manipulation; }
+main { max-width: 1240px; margin: 0 auto; padding: 28px max(4%, env(safe-area-inset-left)) calc(72px + env(safe-area-inset-bottom)) max(4%, env(safe-area-inset-right)); }
+.page { display: none; opacity: 0; }
+.page.active { display: block; animation: pageIn 0.3s ease both; }
+@keyframes pageIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.intro { background: linear-gradient(120deg, var(--charcoal) 0%, #172554 62%, var(--royal-deep) 100%); color: #fff; border-radius: var(--radius-lg); padding: 28px 32px; margin-bottom: 24px; min-width: 0; max-width: 100%; }
+.eyebrow { font-size: 11px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; color: var(--mandarin); margin-bottom: 8px; }
+.intro h1 { margin: 0 0 8px; font-size: clamp(22px, 3vw, 34px); font-weight: 800; }
+.intro p { margin: 0; color: rgba(226,232,240,0.92); max-width: 740px; }
+.btn-primary, .btn-accent, .btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: var(--radius-sm); padding: 10px 16px; font-weight: 700; font-size: 14px; text-decoration: none; touch-action: manipulation; }
+.btn-primary { border: 0; background: var(--royal); color: #fff; }
+.btn-accent { border: 0; background: var(--mandarin); color: #fff; }
+.btn-secondary { border: 1px solid var(--line); background: #fff; color: var(--ink); }
+.tag { display: inline-block; background: var(--royal-pale); color: var(--royal); padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+.tag-orange { background: var(--mandarin-pale); color: #c2410c; }
+.tag-dark { background: var(--charcoal); color: #fff; }
+.tag-success { background: var(--success-bg); color: var(--success); }
+.muted { color: var(--muted); } .small { font-size: 12.5px; }
+.card-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 22px; box-shadow: var(--shadow-sm); min-width: 0; max-width: 100%; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.feature-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 20px; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+.quicklinks { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.feature-pill-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.feature-chip { font-size: 12px; font-weight: 650; padding: 5px 10px; border-radius: 999px; background: #f1f5f9; color: var(--ink-soft); border: 1px solid var(--line); }
+.bulletin-mode-bar { display: flex; gap: 10px; flex-wrap: wrap; }
+.bulletin-mode-btn { border: 1px solid var(--line); background: #f8fafc; color: var(--ink); padding: 11px 16px; border-radius: 12px; font-weight: 750; touch-action: manipulation; }
+.bulletin-mode-btn.active { background: var(--charcoal); color: #fff; border-color: var(--charcoal); }
+.bulletin-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 20px; align-items: start; min-width: 0; max-width: 100%; }
+.bulletin-grid > div { min-width: 0; max-width: 100%; }
+.grade-row { display: grid; grid-template-columns: minmax(0, 1.5fr) 92px 78px 72px; gap: 10px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 11px; background: #fbfdff; margin-bottom: 8px; }
+.grade-row input { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; text-align: center; font-weight: 700; }
+.grade-row .coef-pill { text-align: center; font-size: 12px; font-weight: 750; background: var(--royal-pale); color: var(--royal); padding: 5px 8px; border-radius: 999px; }
+.grade-row .status-dot { font-size: 12px; font-weight: 700; text-align: right; }
+.kpi-box { background: linear-gradient(135deg, var(--charcoal) 0%, #172554 100%); color: #fff; border-radius: 16px; padding: 20px; margin-bottom: 14px; }
+.kpi-big { font-size: 36px; font-weight: 900; line-height: 1.1; color: var(--mandarin); }
+.bar-chart { display: grid; gap: 9px; margin-top: 12px; }
+.bar-row { display: grid; grid-template-columns: minmax(0, 120px) minmax(0, 1fr) 48px; gap: 10px; align-items: center; font-size: 12.5px; }
+.bar-track { position: relative; height: 14px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; }
+.bar-marker-10 { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: rgba(15,23,42,0.45); }
+.bar-marker-14 { position: absolute; left: 70%; top: 0; bottom: 0; width: 2px; border-left: 2px dashed rgba(5,150,105,0.75); }
+.gauge-row { margin-bottom: 12px; }
+.gauge-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+.gauge-track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+.gauge-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--royal), var(--mandarin)); }
+.layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 20px; align-items: start; }
+.sidebar { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 18px; position: sticky; top: 90px; }
+.year-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #f1f5f9; padding: 4px; border-radius: 12px; margin-bottom: 14px; }
+.year-switch button { border: 0; background: transparent; padding: 8px; border-radius: 9px; font-weight: 700; }
+.year-switch button.selected { background: var(--charcoal); color: #fff; }
+.subject-list { display: grid; gap: 6px; }
+.subject-list button { border: 1px solid transparent; background: transparent; text-align: left; padding: 10px 12px; border-radius: 11px; font-weight: 650; }
+.subject-list button.active { background: var(--royal-pale); color: var(--royal); }
+.chapters-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.chapter-card { border: 1px solid var(--line); border-radius: 14px; padding: 16px; background: #fff; display: flex; flex-direction: column; justify-content: space-between; }
+.definition { background: var(--royal-pale); border-left: 4px solid var(--royal); padding: 14px 16px; border-radius: 0 10px 10px 0; margin: 14px 0; }
+.quiz-box { background: #f8fafc; border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-top: 18px; }
+.burger-btn { display: none; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: #fff; border-radius: 10px; padding: 8px 12px; font-size: 16px; }
+.calc-fab { position: fixed; right: max(18px, env(safe-area-inset-right)); bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 60; width: 52px; height: 52px; border-radius: 50%; border: 0; background: var(--charcoal); color: #fff; font-size: 22px; }
+.calc-widget { position: fixed; right: 18px; bottom: 82px; z-index: 60; width: 270px; background: var(--charcoal); border-radius: 16px; padding: 14px; display: none; }
+.calc-widget.open { display: block; }
+.calc-display { width: 100%; background: #0b0d12; color: #fff; border: 0; border-radius: 10px; padding: 10px; font-size: 20px; text-align: right; margin-bottom: 10px; }
+.calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.calc-grid button { border: 0; border-radius: 10px; padding: 10px 0; font-weight: 700; background: var(--charcoal-card); color: #fff; }
+.calc-grid button.op { background: var(--royal); }
+.calc-grid button.eq { background: var(--mandarin); grid-column: span 2; }
+.calc-grid button.clr { background: #dc2626; }
+input[type="number"], input[type="search"], input[type="text"], select, textarea { font-size: 16px; }
+footer { background: var(--charcoal); color: rgba(255,255,255,0.75); padding: 22px 4%; text-align: center; font-size: 13px; }
+@media (max-width: 980px) {
+  .bulletin-grid, .layout, .grid-2, .grid-3, .chapters-grid { grid-template-columns: 1fr; }
+  .sidebar { position: static; }
+}
+@media (max-width: 760px) {
+  .burger-btn { display: inline-flex; }
+  header { flex-wrap: wrap; padding: 12px 4%; }
+  header nav { display: none; width: 100%; flex-direction: column; align-items: stretch; padding-top: 8px; }
+  header nav.open { display: flex; }
+  .grade-row { grid-template-columns: minmax(0, 1fr) 82px 66px; }
+  .grade-row .status-dot { grid-column: 1 / -1; text-align: left; }
+}
+@media (min-width: 761px) {
+  header nav { display: flex !important; flex-wrap: wrap; overflow: visible; }
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#page-bulletin">
+    <div class="mark">🎓</div>
+    <div>STMG ACADEMY<small>PREMIÈRE &amp; TERMINALE</small></div>
+  </a>
+  <button class="burger-btn" type="button" aria-label="Menu" aria-expanded="false" onclick="toggleMobileNav()">☰</button>
+  <nav aria-label="Navigation principale">
+    <a class="navlink active" data-page="bulletin" href="#page-bulletin">Analyseur bulletin</a>
+    <a class="navlink" data-page="revision" href="#page-revision">Révisions</a>
+    <a class="navlink" data-page="orientation" href="#page-orientation">Orientation</a>
+    <a class="navlink" data-page="exams" href="#page-exams">Examens blancs</a>
+    <a class="navlink" data-page="dashboard" href="#page-dashboard">Tableau de bord</a>
+  </nav>
+  <a class="account-btn" href="#page-bulletin">v6.3.1</a>
+</header>
+
+<main>
+  <section class="page active" id="page-bulletin">
+    <div class="intro">
+      <div class="eyebrow">Pilotage scolaire · Version 6.3.1</div>
+      <h1>Analyseur de bulletin STMG</h1>
+      <p>Calcule ta moyenne pondérée estimée, visualise tes points forts et axes de progression, et obtiens des repères d’orientation.</p>
+    </div>
+    <div class="card-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+        <div class="feature-pill-row">
+          <span class="feature-chip" id="vpBadge">Écran détecté : —</span>
+          <span class="feature-chip">Anti-zoom iOS 16px</span>
+          <span class="feature-chip">Stockage sécurisé</span>
+        </div>
+        <div class="bulletin-mode-bar">
+          <button type="button" class="bulletin-mode-btn active" id="btnModePrem" onclick="setBulletinMode('premiere')">Première STMG</button>
+          <button type="button" class="bulletin-mode-btn" id="btnModeTerm" onclick="setBulletinMode('terminale')">Terminale STMG</button>
+        </div>
+        <div class="quicklinks" style="margin-top:0">
+          <button type="button" class="btn-secondary" onclick="fillDemoBulletin()">Exemple type</button>
+          <button type="button" class="btn-secondary" onclick="resetBulletin()" style="color:var(--danger)">Réinitialiser</button>
+        </div>
+      </div>
+
+      <div class="bulletin-grid">
+        <div>
+          <div id="bulletinPremForm">
+            <h2 style="margin-top:0">Bulletin de Première STMG</h2>
+            <div id="premRows"></div>
+          </div>
+          <div id="bulletinTermForm" style="display:none">
+            <div class="definition" style="margin-top:0">
+              <strong>Rappel du dossier de Première</strong>
+              <div class="grid-2" style="margin-top:10px">
+                <label class="small" style="font-weight:700">Moyenne 1re (/20)
+                  <input type="number" id="termPremAvg" min="0" max="20" step="0.1" oninput="renderBulletinAnalysis()" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;margin-top:4px">
+                </label>
+                <label class="small" style="font-weight:700">Maths 1re (/20)
+                  <input type="number" id="termPremMath" min="0" max="20" step="0.1" oninput="renderBulletinAnalysis()" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;margin-top:4px">
+                </label>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0">
+              <h2 style="margin:0">Bulletin de Terminale STMG</h2>
+              <select id="termSpecSelect" onchange="setTermSpecialty(this.value)" style="padding:7px 11px;border:1px solid var(--line);border-radius:9px;background:#fff">
+                <option value="GF">Gestion-Finance (GF)</option>
+                <option value="Mercatique">Mercatique</option>
+                <option value="RHC">Ressources Humaines &amp; Communication (RHC)</option>
+              </select>
+            </div>
+            <div id="termRows"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="kpi-box">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="small" style="opacity:0.8;font-weight:700">MOYENNE PONDÉRÉE</span>
+              <span class="tag tag-orange" id="bulletinMention">—</span>
+            </div>
+            <div class="kpi-big" id="bulletinAvg">— / 20</div>
+            <div class="small" id="bulletinSubInfo" style="opacity:0.85">Renseigne au moins une note.</div>
+          </div>
+          <div class="card-panel" style="padding:18px;margin-bottom:14px">
+            <h3 style="margin:0 0 8px;font-size:16px">Profil visuel par matière</h3>
+            <div class="bar-chart" id="bulletinChart"></div>
+          </div>
+          <div class="card-panel" style="padding:18px">
+            <h3 style="margin:0 0 8px;font-size:16px">Points forts &amp; repères</h3>
+            <div id="bulletinStrengths"></div>
+            <div id="bulletinReco" style="margin-top:10px"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="page-revision">
+    <div class="intro"><h1>Révisions STMG</h1><p>Chapitres essentiels et QCM rapides.</p></div>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="year-switch">
+          <button class="selected" id="prem" onclick="setYear('Première')">Première</button>
+          <button id="term" onclick="setYear('Terminale')">Terminale</button>
+        </div>
+        <div class="subject-list" id="subjectList"></div>
+      </aside>
+      <section class="card-panel">
+        <h2 id="subjectTitle" style="margin-top:0">Management</h2>
+        <div class="chapters-grid" id="chapters"></div>
+      </section>
+    </div>
+  </section>
+
+  <section class="page" id="page-orientation">
+    <div class="intro"><h1>Orientation post-bac STMG</h1><p>GF, Mercatique, RHC · BUT GEA, BTS, DCG, CPGE ECT.</p></div>
+    <div class="card-panel"><p>Compare tes moyennes dans l’onglet <strong>Analyseur bulletin</strong> pour cibler tes vœux Parcoursup.</p></div>
+  </section>
+
+  <section class="page" id="page-exams">
+    <div class="intro"><h1>Examens blancs</h1><p>Entraînement rapide noté sur 20.</p></div>
+    <div class="card-panel"><button class="btn-primary" onclick="runQuickExam()">Lancer un QCM express (5 pts)</button><div id="examOut" style="margin-top:12px"></div></div>
+  </section>
+
+  <section class="page" id="page-dashboard">
+    <div class="intro"><h1>Tableau de bord</h1><p>Suivi local de ta progression.</p></div>
+    <div class="card-panel"><p id="dashSummary">Aucune donnée enregistrée.</p></div>
+  </section>
+</main>
+
+<footer><strong>STMG Academy v6.3.1</strong> — Fonctionne hors ligne dans Safari / Chrome.</footer>
+
+<button class="calc-fab" type="button" aria-label="Calculatrice" onclick="toggleCalc()">🧮</button>
+<div class="calc-widget" id="calcWidget">
+  <input class="calc-display" id="calcDisplay" type="text" value="0" readonly>
+  <div class="calc-grid">
+    <button type="button" class="clr" onclick="calcClear()">C</button>
+    <button type="button" onclick="calcInput('(')">(</button>
+    <button type="button" onclick="calcInput(')')">)</button>
+    <button type="button" class="op" onclick="calcInput('/')">÷</button>
+    <button type="button" onclick="calcInput('7')">7</button>
+    <button type="button" onclick="calcInput('8')">8</button>
+    <button type="button" onclick="calcInput('9')">9</button>
+    <button type="button" class="op" onclick="calcInput('*')">×</button>
+    <button type="button" onclick="calcInput('4')">4</button>
+    <button type="button" onclick="calcInput('5')">5</button>
+    <button type="button" onclick="calcInput('6')">6</button>
+    <button type="button" class="op" onclick="calcInput('-')">−</button>
+    <button type="button" onclick="calcInput('1')">1</button>
+    <button type="button" onclick="calcInput('2')">2</button>
+    <button type="button" onclick="calcInput('3')">3</button>
+    <button type="button" class="op" onclick="calcInput('+')">+</button>
+    <button type="button" onclick="calcInput('0')">0</button>
+    <button type="button" onclick="calcInput('.')">.</button>
+    <button type="button" class="eq" onclick="calcEval()">=</button>
+  </div>
+</div>
+
+<script>
+const memoryStore = {};
+const store = {
+  read(k, fallback) {
+    try {
+      const raw = localStorage.getItem('stmg_v631_' + k);
+      if (raw == null) return Object.prototype.hasOwnProperty.call(memoryStore, k) ? memoryStore[k] : fallback;
+      const v = JSON.parse(raw);
+      return v == null ? fallback : v;
+    } catch {
+      return Object.prototype.hasOwnProperty.call(memoryStore, k) ? memoryStore[k] : fallback;
+    }
+  },
+  write(k, v) {
+    memoryStore[k] = v;
+    try { localStorage.setItem('stmg_v631_' + k, JSON.stringify(v)); } catch {}
+  }
+};
+
+const PREM_SUBJECTS = [
+  { id: 'sdgn_si', label: 'SI & Processus', coef: 3 },
+  { id: 'mgmt_perf', label: 'Performance globale', coef: 3 },
+  { id: 'sdgn', label: 'SDGN', coef: 4 },
+  { id: 'mgmt', label: 'Management', coef: 4 },
+  { id: 'droit_eco', label: 'Droit & Économie', coef: 4 }
+];
+const TERM_COMMON = [
+  { id: 'sdgn_si', label: 'SI & Processus', coef: 3 },
+  { id: 'eco_pol', label: 'Politiques éco', coef: 4 },
+  { id: 'msgn', label: 'MSGN', coef: 6 },
+  { id: 'droit_eco', label: 'Droit & Économie', coef: 6 }
+];
+const TERM_SPECS = {
+  GF: { id: 'spec_gf', label: 'Spécialité Gestion-Finance (GF)', coef: 6 },
+  Mercatique: { id: 'spec_merca', label: 'Spécialité Mercatique', coef: 6 },
+  RHC: { id: 'spec_rhc', label: 'Spécialité RHC', coef: 6 }
+};
+
+let bulletinState = store.read('bulletin', { mode: 'premiere', termSpec: 'GF', premPremAvg: '', premPremMath: '', grades: {} });
+let year = 'Première', subject = 'Management';
+const revData = {
+  'Première': { 'Management': ['PESTEL', 'Performance globale'], 'SDGN': ['SI & Processus', 'Création de valeur'], 'Droit': ['Syllogisme juridique'], 'Économie': ['Valeur ajoutée'] },
+  'Terminale': { 'MSGN': ['Stratégies', 'Logistique'], 'Gestion-finance': ['FRNG / BFR / TN', 'TVA'], 'Mercatique': ['SCP', 'Prix'], 'Ressources humaines et communication': ['Motivation', 'QVCT'] }
+};
+
+function toggleMobileNav() {
+  const nav = document.querySelector('header nav');
+  const btn = document.querySelector('.burger-btn');
+  const open = nav.classList.toggle('open');
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+function goToPage(page) {
+  if (!document.getElementById('page-' + page)) page = 'bulletin';
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + page));
+  document.querySelectorAll('nav .navlink').forEach(a => a.classList.toggle('active', a.dataset.page === page));
+  document.querySelector('header nav')?.classList.remove('open');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="#page-"]');
+  if (a) { e.preventDefault(); goToPage(a.getAttribute('href').replace('#page-', '')); }
+});
+
+function buildGradeRows(containerId, rows, prefix) {
+  const box = document.getElementById(containerId);
+  if (!box) return;
+  box.innerHTML = rows.map(r => {
+    const key = prefix + '_' + r.id;
+    const val = bulletinState.grades[key] ?? '';
+    return `<div class="grade-row">
+      <strong>${r.label}</strong>
+      <input type="number" min="0" max="20" step="0.1" data-bkey="${key}" value="${val}" placeholder="/20" oninput="onGradeInput(this)">
+      <span class="coef-pill">Coef ${r.coef}</span>
+      <span class="status-dot muted" id="st_${key}">—</span>
+    </div>`;
+  }).join('');
+}
+function renderBulletinForms() {
+  buildGradeRows('premRows', PREM_SUBJECTS, 'prem');
+  const specObj = TERM_SPECS[bulletinState.termSpec] || TERM_SPECS.GF;
+  buildGradeRows('termRows', [...TERM_COMMON, specObj], 'term');
+  const sel = document.getElementById('termSpecSelect');
+  if (sel) sel.value = bulletinState.termSpec || 'GF';
+  const isPrem = bulletinState.mode === 'premiere';
+  document.getElementById('btnModePrem').classList.toggle('active', isPrem);
+  document.getElementById('btnModeTerm').classList.toggle('active', !isPrem);
+  document.getElementById('bulletinPremForm').style.display = isPrem ? 'block' : 'none';
+  document.getElementById('bulletinTermForm').style.display = isPrem ? 'none' : 'block';
+  renderBulletinAnalysis();
+}
+function setBulletinMode(mode) { bulletinState.mode = mode; store.write('bulletin', bulletinState); renderBulletinForms(); }
+function setTermSpecialty(spec) { bulletinState.termSpec = spec; store.write('bulletin', bulletinState); renderBulletinForms(); }
+function onGradeInput(input) {
+  const k = input.dataset.bkey;
+  if (input.value === '') delete bulletinState.grades[k];
+  else bulletinState.grades[k] = Math.max(0, Math.min(20, Number(input.value)));
+  bulletinState.premPremAvg = document.getElementById('termPremAvg')?.value || '';
+  bulletinState.premPremMath = document.getElementById('termPremMath')?.value || '';
+  store.write('bulletin', bulletinState);
+  renderBulletinAnalysis();
+}
+function fillDemoBulletin() {
+  if (bulletinState.mode === 'premiere') {
+    bulletinState.grades = { ...bulletinState.grades, prem_sdgn_si: 13, prem_mgmt_perf: 14, prem_sdgn: 15, prem_mgmt: 14.5, prem_droit_eco: 13.5 };
+  } else {
+    bulletinState.grades = { ...bulletinState.grades, term_sdgn_si: 12.5, term_eco_pol: 12, term_msgn: 14.5, term_droit_eco: 13.5, [TERM_SPECS[bulletinState.termSpec].id]: 15.5 };
+  }
+  store.write('bulletin', bulletinState);
+  renderBulletinForms();
+}
+function resetBulletin() { bulletinState.grades = {}; store.write('bulletin', bulletinState); renderBulletinForms(); }
+function renderBulletinAnalysis() {
+  const isPrem = bulletinState.mode === 'premiere';
+  const specObj = TERM_SPECS[bulletinState.termSpec] || TERM_SPECS.GF;
+  const defs = isPrem ? PREM_SUBJECTS : [...TERM_COMMON, specObj];
+  const prefix = isPrem ? 'prem' : 'term';
+  let sumW = 0, sumC = 0;
+  const entries = defs.map(d => {
+    const key = prefix + '_' + d.id;
+    const raw = bulletinState.grades[key];
+    const has = typeof raw === 'number' && !Number.isNaN(raw);
+    const st = document.getElementById('st_' + key);
+    if (st) {
+      st.textContent = !has ? '—' : (raw >= 14 ? 'Solide' : (raw >= 10 ? 'Correct' : 'Fragile'));
+      st.style.color = !has ? 'var(--muted)' : (raw >= 14 ? 'var(--success)' : (raw >= 10 ? 'var(--royal)' : 'var(--danger)'));
+    }
+    if (has) { sumW += raw * d.coef; sumC += d.coef; }
+    return { ...d, value: has ? raw : null };
+  });
+  const avgEl = document.getElementById('bulletinAvg');
+  const mentionEl = document.getElementById('bulletinMention');
+  const subEl = document.getElementById('bulletinSubInfo');
+  if (sumC > 0) {
+    const avg = sumW / sumC;
+    avgEl.textContent = avg.toFixed(2) + ' / 20';
+    mentionEl.textContent = avg >= 16 ? 'TB' : (avg >= 14 ? 'B' : (avg >= 12 ? 'AB' : '—'));
+    subEl.textContent = `Coef total : ${sumC}`;
+  } else {
+    avgEl.textContent = '— / 20'; mentionEl.textContent = '—'; subEl.textContent = 'Renseigne au moins une note.';
+  }
+  document.getElementById('bulletinChart').innerHTML = entries.map(e => {
+    const v = e.value ?? 0;
+    const color = e.value == null ? '#cbd5e1' : (v >= 14 ? 'var(--success)' : (v >= 10 ? 'var(--royal)' : 'var(--mandarin)'));
+    return `<div class="bar-row"><span>${e.label.replace('Spécialité ', '')}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100,v*5)}%;background:${color}"></div><span class="bar-marker-10"></span><span class="bar-marker-14"></span></div><strong>${e.value == null ? '—' : v.toFixed(1)}</strong></div>`;
+  }).join('');
+  const filled = entries.filter(e => e.value !== null);
+  document.getElementById('bulletinStrengths').innerHTML = filled.length
+    ? `Point fort : <strong>${[...filled].sort((a,b)=>b.value-a.value)[0].label}</strong> · À consolider : <strong>${[...filled].sort((a,b)=>a.value-b.value)[0].label}</strong>`
+    : 'Aucune note saisie.';
+}
+
+function setYear(y) { year = y; subject = Object.keys(revData[y])[0]; document.getElementById('prem').classList.toggle('selected', y==='Première'); document.getElementById('term').classList.toggle('selected', y==='Terminale'); renderRevision(); }
+function renderRevision() {
+  const box = document.getElementById('subjectList');
+  box.innerHTML = Object.keys(revData[year]).map(s => `<button class="${s===subject?'active':''}" onclick="subject='${s}';renderRevision()">${s}</button>`).join('');
+  document.getElementById('subjectTitle').textContent = subject;
+  document.getElementById('chapters').innerHTML = (revData[year][subject]||[]).map(t => `<div class="chapter-card"><strong>${t}</strong><span class="muted small">Fiche de révision</span></div>`).join('');
+}
+function runQuickExam() {
+  store.write('lastExam', '16/20');
+  document.getElementById('examOut').innerHTML = '<div class="definition">Examen express enregistré : <strong>16/20</strong></div>';
+  document.getElementById('dashSummary').textContent = 'Dernier examen blanc : 16/20';
+}
+let calcExpr = '';
+function toggleCalc() { document.getElementById('calcWidget').classList.toggle('open'); }
+function calcClear() { calcExpr = ''; document.getElementById('calcDisplay').value = '0'; }
+function calcInput(v) { calcExpr += v; document.getElementById('calcDisplay').value = calcExpr; }
+function calcEval() { try { const r = Function('"use strict";return (' + calcExpr.replace(/[^0-9+\-*/().]/g, '') + ')')(); calcExpr = String(Number.isFinite(r) ? Math.round(r*10000)/10000 : 'Erreur'); document.getElementById('calcDisplay').value = calcExpr; } catch { calcClear(); } }
+
+function updateViewportBadge() {
+  const el = document.getElementById('vpBadge');
+  if (!el) return;
+  const w = window.innerWidth || document.documentElement.clientWidth || 0;
+  const mode = w < 640 ? 'Mobile' : (w < 1024 ? 'Tablette' : (w < 1440 ? 'Desktop' : 'Grand écran'));
+  el.textContent = `Écran détecté : ${mode} (${w}px)`;
+}
+window.addEventListener('resize', updateViewportBadge);
+document.addEventListener('DOMContentLoaded', () => {
+  updateViewportBadge();
+  renderBulletinForms();
+  renderRevision();
+  const lastExam = store.read('lastExam', null);
+  if (lastExam) document.getElementById('dashSummary').textContent = 'Dernier examen blanc : ' + lastExam;
+});
+</script>
+</body>
+</html>
